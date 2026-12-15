@@ -72,3 +72,16 @@ Depende de cómo quieras usar tu segundo PC (detalle de instalación completo en
 | **¿Qué puedes hacer ahí?** | Leer PDFs (`output_pdf/`), estudiar con el Handbook, anotar errores en `04_error_log.md`, importar TSV en Anki y subir cambios con `git push`. | Todo lo del Modo A **más** ejecutar cierres diarios (`/daily-replan`), auditorías del domingo (`/weekly-audit`), compilar PDFs y actualizar Calendar/Tasks desde allá. |
 | **¿Necesitas Antigravity instalado?** | **No.** Solo Git, lector PDF y (opcional) AnkiWeb. Haces el cierre diario/domingo al volver al PC principal. | **Sí.** Las reglas y skills (`AGENTS.md`, `.agents/skills/`, `state/`, `docs/`) **ya viajan solas por GitHub**. |
 | **¿Qué debes configurar una vez aparte?** | Clonar el repo (`git clone`) y copiar solo `FE_Handbook_10-1_Version_ECF.pdf` si quieres. | Instalar Python 3.14+ y Typst, iniciar sesión en Antigravity 2.0 y copiar/autenticar `mcp_config.json` (OAuth Google Calendar/Tasks, que queda fuera de Git por seguridad). |
+
+---
+
+## 6. Dónde Está el Bloque Extra Opcional y Cómo Usarlo ("Llegar y Hacer")
+
+Para no tener que adivinar ni buscar qué hacer cuando te sobra energía en la tarde, la **Capa 3 (Bloque Extra Opcional, 60–75 min)** vive en dos lugares sincronizados:
+
+1. **En Google Calendar (`FUNDAMENTALS`):** Aparece como eventos de color **gris (Graphite)** de `17:30–18:30` marcados como **Disponible / Libre** (solo los días sin topes; por ejemplo, nunca se crea sobre tu hora con `Psicóloga` del martes).
+2. **En Google Tasks (`FUNDAMENTALS`):** Aparece en **una única tarea semanal** llamada `[FUND-OPT-W<N>] Menu Bloque Extra Opcional Semana <N>` con la lista priorizada para toda la semana.
+
+### Cómo usarlo en 10 segundos
+- Si terminaste tus dos bloques Core y tienes energía antes de las `19:00`: abre el **evento gris de hoy** en Google Calendar (trae la sugerencia concreta para ese día) o revisa el menú de `[FUND-OPT-W1]` en Google Tasks y toma la **primera opción pendiente** en orden (`T >= 7` días -> refuerzo de `Compilado_Guias_EYP1113.pdf`, preguntas oficiales de `2026-2_Guia_y_Botiquin_ECF_C2013-C2020.pdf`, práctica rápida de Handbook / Anki o ficha breve siguiente).
+- **Cero deuda si lo saltas:** Como en Calendar figura como **Libre** y en Tasks no crea 4 tareas sueltas sino 1 menú semanal, si no lo haces **no te genera atrasos ni tareas vencidas** ni distorsiona tu cumplimiento (`PPC`). En cada `/weekly-audit` del domingo se renueva el menú de la semana siguiente.

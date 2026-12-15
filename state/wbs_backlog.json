@@ -223,5 +223,60 @@
       "hito_slot_event_id": "b9jqeuuu8e2vt02tj17fknbdhk",
       "packages": []
     }
+  ],
+  "optional_extras": [
+    {
+      "wbs_id": "FUND-OPT-W1",
+      "week": 1,
+      "title": "[FUND-OPT-W1] Menu Bloque Extra Opcional Semana 1 (60-75 min, solo si hay energia)",
+      "course": "FUNDAMENTALS",
+      "google_task_id": "mPKxn64cQEx9_R3M",
+      "slots": [
+        {
+          "wbs_id": "FUND-OPT-S1.1",
+          "date": "2026-12-17",
+          "start": "17:30",
+          "end": "18:30",
+          "mode": "OPTIONAL_EXTRA",
+          "availability": "FREE",
+          "google_task_id": "mPKxn64cQEx9_R3M",
+          "google_event_id": "ervg5o0olneoms55ndvsgfirfs",
+          "menu_summary": "3 ejercicios Compilado_Guias_EYP1113 (pp.1-6) o repaso Diagnostico + Handbook pp.63-84"
+        },
+        {
+          "wbs_id": "FUND-OPT-S1.2",
+          "date": "2026-12-18",
+          "start": "17:30",
+          "end": "18:30",
+          "mode": "OPTIONAL_EXTRA",
+          "availability": "FREE",
+          "google_task_id": "mPKxn64cQEx9_R3M",
+          "google_event_id": "8mlpq0bpjak9j1omm0m1jatssk",
+          "menu_summary": "3-4 ejercicios Compilado_Guias_EYP1113 (pp.7-14) + micro-sprint Anki (10-12 tarjetas)"
+        },
+        {
+          "wbs_id": "FUND-OPT-S1.3",
+          "date": "2026-12-21",
+          "start": "17:30",
+          "end": "18:30",
+          "mode": "OPTIONAL_EXTRA",
+          "availability": "FREE",
+          "google_task_id": "mPKxn64cQEx9_R3M",
+          "google_event_id": "ij7m79f5iu7gclnk6kv8aj59mk",
+          "menu_summary": "Preguntas oficiales ICS1513 (Q41, Q42, Q44, Q45) de Guia 2026-2 + Handbook pp.230-237"
+        },
+        {
+          "wbs_id": "FUND-OPT-S1.4",
+          "date": "2026-12-23",
+          "start": "17:30",
+          "end": "18:30",
+          "mode": "OPTIONAL_EXTRA",
+          "availability": "FREE",
+          "google_task_id": "mPKxn64cQEx9_R3M",
+          "google_event_id": "7pchdnluq70ra3gmu19fut56sk",
+          "menu_summary": "Preguntas oficiales IIC1103/Excel (Q46, Q47, Q49, Q51) de Guia 2026-2 + micro-sprint Anki"
+        }
+      ]
+    }
   ]
 }
