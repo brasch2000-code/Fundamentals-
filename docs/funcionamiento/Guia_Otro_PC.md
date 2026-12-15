@@ -36,6 +36,10 @@ Si además quieres ejecutar `/daily-replan`, `/weekly-audit` o compilar nuevos P
   1. **Python 3.14+** y **Typst** (`python -m pip install typst` y `pytest`).
   2. **Google Antigravity 2.0** con copia privada de `C:\Users\<TU_USUARIO>\.gemini\config\mcp_config.json` (transferida por canal privado, nunca por Git).
 
+> **¿Necesito Antigravity en el otro PC para el cierre diario y los domingos?**
+> - **Si solo estudias allá (Modo A):** No hace falta instalarlo. Haz `git pull --rebase` al llegar, anota tus fallos en `04_error_log.md` si corresponde, ejecuta `git push` al terminar y corre el cierre diario o la auditoría del domingo cuando vuelvas al PC principal.
+> - **Si quieres hacer cierres y auditorías allá (Modo B):** Sí necesitas Antigravity + Python + Typst + autenticar Google Calendar/Tasks una sola vez (o copiar `mcp_config.json`), pero **no tienes que reconfigurar reglas ni skills**: todo `.agents\`, `AGENTS.md`, `state\` y `docs\` se sincroniza automático vía GitHub. Consulta además `Rutina_Diaria_y_Semanal.pdf`.
+
 ---
 
 ## 3. Instalación Única en el Otro PC (Windows PowerShell)

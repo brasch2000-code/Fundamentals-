@@ -109,6 +109,11 @@
       "p0_subjects": ["EYP1113", "ICS1513", "IIC1103", "FIS1514", "FIS1533", "FIS1523", "QIM100E"],
       "p1_subjects": ["MAT1203", "MAT1620", "MAT1630", "MAT1640", "ETI188"],
       "p2_subjects": ["MAT1610"],
+      "recurring_routine_tasks": {
+        "daily_replan_task_id": "R-X-CD25Yr5jezYd",
+        "weekly_audit_task_id": "dr_piDotNU61VAvm",
+        "week1_audit_task_id": "BEckS8PU0CFVTKV9"
+      },
       "study_window": {
         "start": "2026-12-17",
         "end": "2027-02-24",
