@@ -3,7 +3,7 @@
   "workspace_root": "D:\\Fundamentals",
   "timezone": "America/Santiago",
   "cycle": "2026-2027-VERANO-FUNDAMENTALS",
-  "config_freeze_enabled": false,
+  "config_freeze_enabled": true,
   "git_sync": {
     "enabled": true,
     "remote": "origin",
@@ -81,7 +81,7 @@
       "calendar_id": "fb632cd122188f550feaa0c4d00678f8d52d19fafe698106cda0149bfe961d87@group.calendar.google.com",
       "google_tasklist_id": "2UmGLzH9WmNAOGYS",
       "anki_deck": "AcademicOps::FUNDAMENTALS",
-      "perfil_profesor_done": false,
+      "perfil_profesor_done": true,
       "study_window": {
         "start": "2026-12-17",
         "end": "2027-02-24",

@@ -9,7 +9,7 @@
       "sre_tier": "CRITICAL_PLUS",
       "due_date": "2026-12-18T18:00:00-03:00",
       "freeze_date": null,
-      "status": "PENDING",
+      "status": "DONE",
       "ccpm_buffer_hours_total": 0.0,
       "ccpm_buffer_hours_consumed": 0.0,
       "google_parent_task_id": null,
