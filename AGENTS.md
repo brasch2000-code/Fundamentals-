@@ -31,7 +31,7 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 ## 6. Higiene, Gobernanza y Sync Multi-PC
 - **Higiene y Telemetría:** `python scripts\scan_changes.py`; Telemetría Híbrida integrada **solo** en `/daily-replan` (prohibido diarios paralelos).
 - **Config Freeze:** Con `config_freeze_enabled: true`, prohibido editar gobernanza/skills/hooks/MCP Lun 00:00–Dom 17:59 (`America/Santiago`).
-- **GitHub Multi-PC (repo privado):** `git pull --rebase` al iniciar; `git commit` + `git push` al cerrar `/daily-replan`, `/weekly-audit` o artefactos. Prohibido commitear `raw/`, `Respaldo/`, `vault_solutions/` o secretos (`mcp_config.json`).
+- **GitHub Multi-PC (`https://github.com/brasch2000-code/Fundamentals-.git`):** `git pull --rebase` al iniciar; **siempre que se creen o modifiquen archivos versionados** (y al cerrar `/daily-replan` o `/weekly-audit`), ejecutar `git commit` + `git push`. Prohibido commitear `raw/`, `Respaldo/`, `vault_solutions/` o `mcp_config.json`.
 
 ## 7. Índice Wiki (`docs/wiki/`)
 - [00 Arquitectura y Frontera](docs/wiki/00_arquitectura_y_frontera.md)

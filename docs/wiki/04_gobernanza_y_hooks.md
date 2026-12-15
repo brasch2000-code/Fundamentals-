@@ -54,7 +54,7 @@ Para erradicar la "meta-productividad" (gastar horas de estudio ajustando prompt
 
 ## 5. Flujo Operativo Multi-PC en GitHub (Repositorio Privado)
 
-El repositorio privado en GitHub sincroniza estado, wiki, logs, scripts y fuentes livianas entre estaciones Windows:
+El repositorio privado en GitHub (`https://github.com/brasch2000-code/Fundamentals-.git`) sincroniza estado, wiki, logs, scripts y fuentes livianas entre estaciones Windows:
 
 ### Ciclo Diario / Por Sesión
 1. **Al iniciar sesión en cualquier PC:**
@@ -62,11 +62,11 @@ El repositorio privado en GitHub sincroniza estado, wiki, logs, scripts y fuente
    git pull --rebase
    ```
    Verificar que el árbol de trabajo esté alineado antes de ejecutar `/daily-replan`, `/weekly-audit` o editar `workspace\`.
-2. **Al cerrar `/daily-replan`, `/weekly-audit` o tras generar artefactos aprobados:**
+2. **Siempre que se creen o modifiquen archivos versionados (y al cerrar `/daily-replan`, `/weekly-audit` o artefactos aprobados):**
    ```powershell
    git status
    git add -A
-   git commit -m "chore(ops): cierre daily-replan YYYY-MM-DD"
+   git commit -m "chore(ops): sync cambios YYYY-MM-DD"
    git push
    ```
 

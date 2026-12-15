@@ -7,10 +7,12 @@
   "git_sync": {
     "enabled": true,
     "remote": "origin",
+    "remote_url": "https://github.com/brasch2000-code/Fundamentals-.git",
     "branch": "main",
     "multi_pc": true,
     "pull_on_session_start": true,
-    "push_on_closure": true
+    "push_on_closure": true,
+    "auto_push_on_changes": true
   },
   "calendars": {
     "read_write": {
