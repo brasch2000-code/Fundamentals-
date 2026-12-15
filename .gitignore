@@ -1,0 +1,29 @@
+# Respaldos locales y material crudo pesado (no subir a GitHub)
+Respaldo/
+courses/*/raw/
+vault_solutions/
+state/file_manifest.json
+
+# Multimedia y archivos comprimidos pesados
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.zip
+*.rar
+*.7z
+
+# Entorno Python / tests / temporales Windows
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.tmp
+~$*
+Thumbs.db
+desktop.ini
+
+# Secretos / credenciales
+.env
+*.secret
+mcp_config.json

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "deliverables": [
+    {
+      "wbs_id": "FUND-P0",
+      "title": "Paso 0: Perfil del Profesor ECF y diagnostico inicial",
+      "course": "FUNDAMENTALS",
+      "type": "exam_prep",
+      "sre_tier": "CRITICAL_PLUS",
+      "due_date": "2026-12-18T18:00:00-03:00",
+      "freeze_date": null,
+      "status": "PENDING",
+      "ccpm_buffer_hours_total": 0.0,
+      "ccpm_buffer_hours_consumed": 0.0,
+      "google_parent_task_id": null,
+      "hito_allday_event_id": null,
+      "hito_slot_event_id": null,
+      "packages": []
+    },
+    {
+      "wbs_id": "FUND-M1",
+      "title": "ECF Modulo 1: Matematicas y Probabilidades",
+      "course": "FUNDAMENTALS",
+      "type": "exam_prep",
+      "sre_tier": "CRITICAL_PLUS",
+      "due_date": "2027-02-25T09:10:00-03:00",
+      "freeze_date": "2027-02-04T20:00:00-03:00",
+      "status": "PENDING",
+      "ccpm_buffer_hours_total": 4.0,
+      "ccpm_buffer_hours_consumed": 0.0,
+      "google_parent_task_id": null,
+      "hito_allday_event_id": null,
+      "hito_slot_event_id": null,
+      "packages": []
+    },
+    {
+      "wbs_id": "FUND-M3",
+      "title": "ECF Modulo 3: Ingenieria",
+      "course": "FUNDAMENTALS",
+      "type": "exam_prep",
+      "sre_tier": "CRITICAL_PLUS",
+      "due_date": "2027-02-25T12:10:00-03:00",
+      "freeze_date": "2027-02-04T20:00:00-03:00",
+      "status": "PENDING",
+      "ccpm_buffer_hours_total": 4.0,
+      "ccpm_buffer_hours_consumed": 0.0,
+      "google_parent_task_id": null,
+      "hito_allday_event_id": null,
+      "hito_slot_event_id": null,
+      "packages": []
+    },
+    {
+      "wbs_id": "FUND-M2",
+      "title": "ECF Modulo 2: Ciencias Naturales (Fisica y Quimica)",
+      "course": "FUNDAMENTALS",
+      "type": "exam_prep",
+      "sre_tier": "CRITICAL_PLUS",
+      "due_date": "2027-02-26T09:10:00-03:00",
+      "freeze_date": "2027-02-04T20:00:00-03:00",
+      "status": "PENDING",
+      "ccpm_buffer_hours_total": 4.0,
+      "ccpm_buffer_hours_consumed": 0.0,
+      "google_parent_task_id": null,
+      "hito_allday_event_id": null,
+      "hito_slot_event_id": null,
+      "packages": []
+    }
+  ]
+}

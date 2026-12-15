@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "workspace_root": "D:\\Fundamentals",
+  "timezone": "America/Santiago",
+  "cycle": "2026-2027-VERANO-FUNDAMENTALS",
+  "config_freeze_enabled": false,
+  "git_sync": {
+    "enabled": true,
+    "remote": "origin",
+    "branch": "main",
+    "multi_pc": true,
+    "pull_on_session_start": true,
+    "push_on_closure": true
+  },
+  "calendars": {
+    "read_write": {
+      "FUNDAMENTALS": "fb632cd122188f550feaa0c4d00678f8d52d19fafe698106cda0149bfe961d87@group.calendar.google.com",
+      "Horario": "453e9dd720412b2ff50fdd8790f7ff90ed4f3d49b908a70383748e7b01012992@group.calendar.google.com",
+      "Ayudantias": "7129e515036c19f73636e4d942005c6dfd01d594d841b1aaadac0ea86c638e02@group.calendar.google.com"
+    },
+    "read_only": {
+      "Personal": "brasch2000@gmail.com",
+      "Cumpleanos": "0c1e4c09367b2916eb76f3ccb711b6850a7dc36d142676113fd31d585408892a@group.calendar.google.com",
+      "Festivos_Chile": "es.cl#holiday@group.v.calendar.google.com",
+      "Planning_Efficiency": "40f476fec249a83ec47b3b35ec0d04317056fdb017cae45e978e5e2a79004f1b@group.calendar.google.com",
+      "Control_Automatico": "19d4973b23d858f8e7b0ff702e9517a6d49ddf078b682a76da88724084f62327@group.calendar.google.com",
+      "Maquinas_Electricas": "48f4b384c418ce0dd9a06c2884abb38d2acf8347a02d5bf715ab6ce6a69a788b@group.calendar.google.com",
+      "evalpro": "95caacbb90645d39f2c4313a40e2b1b7a6701f7c00ffe3c9ac166a462a5b77c7@group.calendar.google.com"
+    }
+  },
+  "google_tasks_lists": {
+    "00-INBOX": "uK4-wKXRicQo7GZJ",
+    "FUNDAMENTALS": "2UmGLzH9WmNAOGYS",
+    "Congelado_Post_Crisis": "rjJ6enguYqGB0-OU",
+    "Mis_tareas": "~default"
+  },
+  "capacity_policy": {
+    "net_autonomous_hours_week": 32.5,
+    "kingman_rho_cap": 0.80,
+    "max_scheduled_hours_week": 26.0,
+    "wip_deliverables_limit": 3,
+    "deep_work_daily_max_blocks": 2,
+    "optional_afternoon_low_density_blocks": 1,
+    "max_high_density_hours_day": 4.0,
+    "package_min_min": 45,
+    "package_max_min": 90,
+    "internal_cadence": "45/10 o 50/10",
+    "avoid_night_study": true,
+    "sleep_floor_hours": 7.5,
+    "initial_blocks": [
+      {
+        "name": "Bloque Manana",
+        "start": "10:00",
+        "end": "11:30",
+        "mode": "DEEP_WORK"
+      },
+      {
+        "name": "Bloque Tarde",
+        "start": "15:00",
+        "end": "16:30",
+        "mode": "DEEP_WORK_OR_INSIGHT"
+      }
+    ],
+    "emergency_mode_active": false,
+    "emergency_mode_until": null
+  },
+  "calibration_factors": {
+    "lab_code": 1.35,
+    "technical_report": 1.20,
+    "exam_prep": 1.25,
+    "capstone_research": 1.45
+  },
+  "courses": {
+    "FUNDAMENTALS": {
+      "code": "FUNDAMENTALS",
+      "name": "Examen de Competencias Fundamentales (ECF UC C2013/C2020)",
+      "sre_tier": "CRITICAL_PLUS",
+      "grad_blocker": true,
+      "calendar_id": "fb632cd122188f550feaa0c4d00678f8d52d19fafe698106cda0149bfe961d87@group.calendar.google.com",
+      "google_tasklist_id": "2UmGLzH9WmNAOGYS",
+      "anki_deck": "AcademicOps::FUNDAMENTALS",
+      "perfil_profesor_done": false,
+      "study_window": {
+        "start": "2026-12-17",
+        "end": "2027-02-24",
+        "intensive_end": "2027-02-04",
+        "light_review_day": "2027-02-24"
+      },
+      "blackout_windows": [
+        {
+          "start": "2027-02-05",
+          "end": "2027-02-23",
+          "study_hours": 0,
+          "reason": "Vacaciones bloqueadas"
+        }
+      ],
+      "no_penalty_wrong_answer": true,
+      "allowed_materials": [
+        "FE_Handbook_10-1_Version_ECF.pdf",
+        "Casio FX-82TL/FX-82MS"
+      ],
+      "exams": {
+        "M1": {
+          "wbs_id": "FUND-M1",
+          "title": "ECF Modulo 1: Matematicas y Probabilidades",
+          "date": "2027-02-25",
+          "start": "09:10",
+          "end": "11:40",
+          "arrival": "08:50",
+          "questions": 30,
+          "duration_min": 150,
+          "schedule_confirmed": true
+        },
+        "M3": {
+          "wbs_id": "FUND-M3",
+          "title": "ECF Modulo 3: Ingenieria",
+          "date": "2027-02-25",
+          "start": "12:10",
+          "end": "14:05",
+          "questions": 32,
+          "duration_min": 115,
+          "schedule_confirmed": true
+        },
+        "M2": {
+          "wbs_id": "FUND-M2",
+          "title": "ECF Modulo 2: Ciencias Naturales (Fisica y Quimica)",
+          "date": "2027-02-26",
+          "start": "09:10",
+          "end": "12:40",
+          "arrival": "08:50",
+          "questions": 48,
+          "duration_min": 210,
+          "schedule_confirmed": true
+        }
+      },
+      "modules": {
+        "M1": {
+          "name": "Matematicas y Probabilidades",
+          "questions": 30,
+          "teoria_pct": 0,
+          "ejercicios_pct": 0,
+          "subjects": [
+            {
+              "code": "EYP1113",
+              "name": "Probabilidades y Estadistica",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "MAT1620",
+              "name": "Calculo II",
+              "questions": 4,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "MAT1630",
+              "name": "Calculo III",
+              "questions": 4,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "MAT1640",
+              "name": "Ecuaciones Diferenciales",
+              "questions": 4,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "MAT1203",
+              "name": "Algebra Lineal",
+              "questions": 4,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "MAT1610",
+              "name": "Calculo I",
+              "questions": 2,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            }
+          ]
+        },
+        "M2": {
+          "name": "Ciencias Naturales (Fisica y Quimica)",
+          "questions": 48,
+          "teoria_pct": 0,
+          "ejercicios_pct": 0,
+          "subjects": [
+            {
+              "code": "FIS1514",
+              "name": "Dinamica",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "FIS1533",
+              "name": "Electricidad y Magnetismo",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "QIM100E",
+              "name": "Quimica para Ingenieria",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "FIS1523",
+              "name": "Termodinamica",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            }
+          ]
+        },
+        "M3": {
+          "name": "Ingenieria",
+          "questions": 32,
+          "teoria_pct": 0,
+          "ejercicios_pct": 0,
+          "subjects": [
+            {
+              "code": "ICS1513",
+              "name": "Introduccion a la Economia",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "IIC1103",
+              "name": "Programacion y Hojas de Calculo",
+              "questions": 12,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            },
+            {
+              "code": "ETI188",
+              "name": "Etica para Ingenieria",
+              "questions": 8,
+              "teoria_pct": 0,
+              "ejercicios_pct": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}
