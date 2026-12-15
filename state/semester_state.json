@@ -93,7 +93,8 @@
           "start": "2027-02-05",
           "end": "2027-02-23",
           "study_hours": 0,
-          "reason": "Vacaciones bloqueadas"
+          "reason": "Vacaciones bloqueadas",
+          "google_event_id": "f35cdru8gnagn8f73hpoi3raoc"
         }
       ],
       "no_penalty_wrong_answer": true,

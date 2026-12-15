@@ -28,9 +28,9 @@
       "status": "PENDING",
       "ccpm_buffer_hours_total": 4.0,
       "ccpm_buffer_hours_consumed": 0.0,
-      "google_parent_task_id": null,
-      "hito_allday_event_id": null,
-      "hito_slot_event_id": null,
+      "google_parent_task_id": "DEfpjS3Mks8lXKHa",
+      "hito_allday_event_id": "v06l49v68s7qb6vh3dngnuhveo",
+      "hito_slot_event_id": "b97mp2do9k9glagqhtv96glfro",
       "packages": []
     },
     {
@@ -44,9 +44,9 @@
       "status": "PENDING",
       "ccpm_buffer_hours_total": 4.0,
       "ccpm_buffer_hours_consumed": 0.0,
-      "google_parent_task_id": null,
-      "hito_allday_event_id": null,
-      "hito_slot_event_id": null,
+      "google_parent_task_id": "LvyEsKQN1bENiUkx",
+      "hito_allday_event_id": "kqqmsuf3lleapi4tf1t821q3ek",
+      "hito_slot_event_id": "i7of0sksd2sj8ik490b6d2oec4",
       "packages": []
     },
     {
@@ -60,9 +60,9 @@
       "status": "PENDING",
       "ccpm_buffer_hours_total": 4.0,
       "ccpm_buffer_hours_consumed": 0.0,
-      "google_parent_task_id": null,
-      "hito_allday_event_id": null,
-      "hito_slot_event_id": null,
+      "google_parent_task_id": "jeoVoDRqnam5Th4Q",
+      "hito_allday_event_id": "616qa339kb5mkleoqh6tfuao2s",
+      "hito_slot_event_id": "b9jqeuuu8e2vt02tj17fknbdhk",
       "packages": []
     }
   ]
