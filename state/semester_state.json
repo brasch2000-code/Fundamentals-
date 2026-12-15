@@ -49,6 +49,26 @@
     "internal_cadence": "45/10 o 50/10",
     "avoid_night_study": true,
     "sleep_floor_hours": 7.5,
+    "weekly_layers": {
+      "core": {
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        "slots": ["10:00-11:30", "15:00-16:30"],
+        "hours_week": 15.0
+      },
+      "buffer": {
+        "day": "Sat",
+        "slot": "10:00-11:30",
+        "hours_week": 1.5,
+        "sunday_audit": "18:00-18:45"
+      },
+      "optional_extra": {
+        "window": "17:30-18:45",
+        "duration_min": "60-75",
+        "daily_hard_cap_hours": 4.25
+      },
+      "min_acceptable_floor_hours_week": 15.0,
+      "rho_core_plus_buffer": 0.51
+    },
     "initial_blocks": [
       {
         "name": "Bloque Manana",
@@ -82,6 +102,13 @@
       "google_tasklist_id": "2UmGLzH9WmNAOGYS",
       "anki_deck": "AcademicOps::FUNDAMENTALS",
       "perfil_profesor_done": true,
+      "study_strategy": "80_20_P0_FIRST",
+      "theory_exercises_flow": "HAND_BRIEF_THEORY_AND_FE_HANDBOOK_FIRST_THEN_3_TIER_EXERCISES",
+      "diagnostic_planned": "2026-12-17T10:00:00-03:00",
+      "diagnostic_completed": false,
+      "p0_subjects": ["EYP1113", "ICS1513", "IIC1103", "FIS1514", "FIS1533", "FIS1523", "QIM100E"],
+      "p1_subjects": ["MAT1203", "MAT1620", "MAT1630", "MAT1640", "ETI188"],
+      "p2_subjects": ["MAT1610"],
       "study_window": {
         "start": "2026-12-17",
         "end": "2027-02-24",

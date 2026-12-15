@@ -31,7 +31,86 @@
       "google_parent_task_id": "DEfpjS3Mks8lXKHa",
       "hito_allday_event_id": "v06l49v68s7qb6vh3dngnuhveo",
       "hito_slot_event_id": "b97mp2do9k9glagqhtv96glfro",
-      "packages": []
+      "packages": [
+        {
+          "wbs_id": "FUND-S1.1",
+          "title": "[FUND-S1.1] Diagnostico Inicial ECF (20 preg.) + Calibracion",
+          "date": "2026-12-17",
+          "start": "10:00",
+          "end": "11:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "ru4fzqasn9GxIcS9",
+          "google_event_id": "nq3osp0u4jl0jlbtk992m5686o",
+          "dod": "20 preguntas respondidas en 60 min + correccion con pauta aislada + brechas en Error Log"
+        },
+        {
+          "wbs_id": "FUND-S1.2",
+          "title": "[FUND-S1.2] EYP1113 Teoria Breve + Handbook pp.63-84 + P1-P3",
+          "date": "2026-12-17",
+          "start": "15:00",
+          "end": "16:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "yCrWAgU0x3437esC",
+          "google_event_id": "hvd4i47iio50ch2ehticntb78k",
+          "dod": "Pre-test Pag 1 + ficha 1 hoja + mapa Handbook pp.63-84 + P1 (1A) y P2-P3 (1B) resueltos"
+        },
+        {
+          "wbs_id": "FUND-S1.3",
+          "title": "[FUND-S1.3] EYP1113 Practica Autonoma P4-P6 + Error Log",
+          "date": "2026-12-18",
+          "start": "10:00",
+          "end": "11:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "zDHFC1r1YGQ7twl3",
+          "google_event_id": "19t53cck7rtd7am073165eqp48",
+          "dod": "P4-P6 resueltos autonomos (corte 15 min + Hints) + correccion pauta + Error Log actualizado"
+        },
+        {
+          "wbs_id": "FUND-S1.4",
+          "title": "[FUND-S1.4] EYP1113 Refuerzo Oficial + Preparacion Anki Lote 1",
+          "date": "2026-12-18",
+          "start": "15:00",
+          "end": "16:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "XLPnsH-26lv1afZU",
+          "google_event_id": "rp3nkf84vjer34rq36177c02r0",
+          "dod": "5 ejercicios Compilado_Guias_EYP1113 resueltos + insumo listo para /anki-compiler (<=10 notas)"
+        },
+        {
+          "wbs_id": "FUND-BUF-W1",
+          "title": "[FUND-BUF-W1] Buffer Semanal CCPM (absorcion parciales o descanso)",
+          "date": "2026-12-19",
+          "start": "10:00",
+          "end": "11:30",
+          "duration_min": 90,
+          "mode": "BUFFER",
+          "status": "SCHEDULED",
+          "google_task_id": "MOpzUH_M-HIdRVrc",
+          "google_event_id": "b1e345a4avfac92jk9rpi3fis8",
+          "dod": "Absorber cualquier bloque PARTIAL de Lun-Vie o liberar descanso si PPC=100%"
+        },
+        {
+          "wbs_id": "FUND-AUDIT-W1",
+          "title": "[FUND-AUDIT-W1] Weekly Audit + Generacion Semana 2 (/weekly-audit)",
+          "date": "2026-12-20",
+          "start": "18:00",
+          "end": "18:45",
+          "duration_min": 45,
+          "mode": "SHALLOW_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "BEckS8PU0CFVTKV9",
+          "google_event_id": "ijtcm972pfoq091dg6vjm3l6ls",
+          "dod": "scan_changes.py + PPC/Churn + PDFs y agenda Semana 2 aprobados + git push"
+        }
+      ]
     },
     {
       "wbs_id": "FUND-M3",
@@ -47,7 +126,86 @@
       "google_parent_task_id": "LvyEsKQN1bENiUkx",
       "hito_allday_event_id": "kqqmsuf3lleapi4tf1t821q3ek",
       "hito_slot_event_id": "i7of0sksd2sj8ik490b6d2oec4",
-      "packages": []
+      "packages": [
+        {
+          "wbs_id": "FUND-S1.5",
+          "title": "[FUND-S1.5] ICS1513 Teoria Breve (Micro + Costos + Evaluacion) + 1A-1B",
+          "date": "2026-12-21",
+          "start": "10:00",
+          "end": "11:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "of_6qgpSp-zSWQre",
+          "google_event_id": "jpff5fc4qavmv9gg99j9ls6upk",
+          "dod": "Pre-test + ficha 1 hoja + Handbook pp.230-237 + ejemplos 1A-1B de ICS1513"
+        },
+        {
+          "wbs_id": "FUND-S1.6",
+          "title": "[FUND-S1.6] ICS1513 Practica Autonoma (PSI, VAN, Perpetuidades)",
+          "date": "2026-12-21",
+          "start": "15:00",
+          "end": "16:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "6VOlnrkVVgHBocop",
+          "google_event_id": "p1fap0l4bp2hl3ek5ctuhnp86c",
+          "dod": "Ejercicios autonomos ICS1513 resueltos + correccion + Error Log actualizado"
+        },
+        {
+          "wbs_id": "FUND-S1.7",
+          "title": "[FUND-S1.7] IIC1103 Python + Hojas de Calculo (Teoria Breve + Traza)",
+          "date": "2026-12-22",
+          "start": "10:00",
+          "end": "11:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "YSQqpceKIRDI4O63",
+          "google_event_id": "8ha1mb6c531up9f1b433dng1o0",
+          "dod": "Pre-test + tabla de sintaxis Python/Excel + ejercicios de traza 1A-1B"
+        },
+        {
+          "wbs_id": "FUND-S1.8",
+          "title": "[FUND-S1.8] IIC1103 Practica Autonoma (Loops, Funciones, Excel)",
+          "date": "2026-12-22",
+          "start": "15:00",
+          "end": "16:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "YO9SuReEIJdBddVe",
+          "google_event_id": "0fh8up7p4c8o50609hvgvp6v54",
+          "dod": "Ejercicios autonomos Python + Excel completados sin conflicto con Psicologa 17:00"
+        },
+        {
+          "wbs_id": "FUND-S1.9",
+          "title": "[FUND-S1.9] Set Intercalado Limpio (EYP1113 + ICS1513 + IIC1103)",
+          "date": "2026-12-23",
+          "start": "10:00",
+          "end": "11:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "E6esPD1G0NfDb7Cj",
+          "google_event_id": "7peh3g3scd85pgeia1csmqa7j8",
+          "dod": "Set mezclado sin encabezados de unidad resuelto a libro cerrado + Handbook"
+        },
+        {
+          "wbs_id": "FUND-S1.10",
+          "title": "[FUND-S1.10] Cierre Semana 1 + Mini-Simulacro + Error Log",
+          "date": "2026-12-23",
+          "start": "15:00",
+          "end": "16:30",
+          "duration_min": 90,
+          "mode": "DEEP_WORK",
+          "status": "SCHEDULED",
+          "google_task_id": "RBcZ6aH_EYLGLqWx",
+          "google_event_id": "18u4918qdbocd1jsiksgro5r44",
+          "dod": "Mini-simulacro cronometrado corregido + progreso dual actualizado en /daily-replan"
+        }
+      ]
     },
     {
       "wbs_id": "FUND-M2",
