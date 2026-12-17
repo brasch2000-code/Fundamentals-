@@ -32,8 +32,8 @@ git pull --rebase
    - `state/semester_state.json`
    - `state/wbs_backlog.json`
    - `logs/system_telemetry.json`
-2. Consultar `google-calendar:list_events` para **hoy + próximas 48 horas** en todos los calendarios relevantes (`read_write` y `read_only`) para detectar choques reales, eventos personales y el próximo Weekly Buffer disponible.
-3. Consultar `google-tasks:list_tasks` en las listas activas del ciclo para verificar tareas pendientes/vencidas.
+2. Consultar `google-calendar:list_events` para **hoy + próximas 48 horas** en `Horario`, calendarios por curso y calendarios `read_only` para detectar choques reales, eventos personales y el próximo Weekly Buffer disponible.
+3. Consultar `google-tasks:list_tasks` en `Mis tareas` (`~default`) y las listas de hitos por curso para verificar tareas pendientes/vencidas.
 
 ---
 
@@ -64,7 +64,7 @@ Si algún disparador está activo y `capacity_policy.emergency_mode_active` es `
 Antes de mutar Google Calendar o Google Tasks, presentar un resumen breve para aprobación del usuario con:
 1. Actualizaciones a `state/semester_state.json` (`teoria_pct`, `ejercicios_pct`, y Modo Emergencia si aplica).
 2. Actualizaciones a `state/wbs_backlog.json` (`actual_min`, `status`, consumo de `ccpm_buffer_hours_consumed`, `ready_to_resume`).
-3. Absorción de remanentes `PARTIAL` en el próximo **Weekly Buffer** (`colorId: "10"`, en calendario `read_write`) sin desplazar en cascada (efecto dominó) los bloques `DEEP_WORK` ya fijados, respetando `blackout_windows` y `avoid_night_study`.
+3. Absorción de remanentes `PARTIAL` en el próximo **Weekly Buffer** (`colorId: "10"`, en calendario **`Horario`**) sin desplazar en cascada (efecto dominó) los bloques `DEEP_WORK` ya fijados, respetando `blackout_windows` y `avoid_night_study`.
 4. Tareas de Google Tasks a marcar completadas con `google-tasks:complete_task`.
 5. Confirmación del **primer bloque de mañana** (hora de inicio, calendario `read_write`, modo y su **DoD** concreto).
 
@@ -74,7 +74,7 @@ Antes de mutar Google Calendar o Google Tasks, presentar un resumen breve para a
 Una vez aprobado:
 1. Actualizar `state/semester_state.json` y `state/wbs_backlog.json`.
 2. Registrar el cierre en `logs/system_telemetry.json` dentro de `daily_closures` (fecha, bloques, `actual_min`, `UTIL`/`NEUTRO`/`FRICCION`, `ready_to_resume` si aplica) y actualizar contadores en `artifact_utility_summary`.
-3. Ejecutar las llamadas aprobadas a `google-tasks:complete_task` y `google-calendar:create_event` / `update_event` (siempre con `eventType: "DEFAULT"`, `availability: "AVAILABILITY_BUSY"` y el bloque YAML con `wbs_id:` al pie de `description`).
+3. Ejecutar las llamadas aprobadas a `google-tasks:complete_task` y `google-calendar:create_event` / `update_event` en **`Horario`** (con `eventType: "DEFAULT"`, `availability: "AVAILABILITY_BUSY"` para estudio/buffer y el bloque YAML con `wbs_id:` al pie de `description`).
 4. Confirmar explícitamente al usuario el arranque del primer bloque de mañana con su DoD.
 5. Si `git_sync.push_on_closure` es `true` y existe remoto `origin`:
 ```powershell

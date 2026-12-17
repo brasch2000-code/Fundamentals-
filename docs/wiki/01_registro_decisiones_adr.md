@@ -1,4 +1,4 @@
-# 01 · Registro de Decisiones Arquitectónicas (ADR-001 a ADR-008)
+# 01 · Registro de Decisiones Arquitectónicas (ADR-001 a ADR-012)
 
 > **Propósito:** Documentar las decisiones fundacionales de `academic-ops`, su contexto empírico y las restricciones operativas que imponen sobre el repositorio y los agentes.
 
@@ -55,3 +55,29 @@
 - **Contexto:** El trabajo se reparte entre múltiples PCs Windows, pero subir PDFs pesados, videos de clases o pautas protegidas (`raw/`, `Respaldo/`, `vault_solutions/`) saturaría Git y expondría material sensible, mientras que subir `mcp_config.json` comprometería credenciales OAuth.
 - **Decisión:** Versionar código, estado, logs, wiki y artefactos livianos en el repositorio privado de GitHub (`https://github.com/brasch2000-code/Fundamentals-.git`) con protocolo estricto (`git pull --rebase` al iniciar sesión; `git commit` + `git push` obligatorio siempre que se creen o modifiquen archivos versionados y al cerrar `/daily-replan` o `/weekly-audit`). Excluir en `.gitignore` las carpetas `Respaldo/`, `courses/*/raw/`, `vault_solutions/`, `state/file_manifest.json`, archivos multimedia/comprimidos y secretos (`mcp_config.json`, `.env`), replicando el corpus pesado por canal privado aparte cuando se cambie de equipo.
 - **Consecuencias:** Estado y planificación sincronizados al instante entre equipos en cada iteración sin inflar el repositorio ni exponer credenciales.
+
+## ADR-009 · Arquitectura Semanal en 3 Capas y Bloque Opcional Visible
+- **Estado:** Aceptado (Piloto `FUNDAMENTALS`, 2026-12-15 / 2026-12-17).
+- **Contexto:** Sobrecargar 6 días fijos genera atrasos en periodos flexibles o vacaciones, pero ocultar completamente el bloque opcional impide ejecutarlo rápido ("llegar y hacer") cuando sobra energía.
+- **Decisión:** Dividir cada semana en **Capa 1 Core** (Lun–Vie 2 bloques/día `10:00–11:30` y `15:00–16:30` = 15 h/sem), **Capa 2 Buffer CCPM + Auditoría** (Sáb `10:00–11:30` + Dom `18:00–18:45`), y **Capa 3 Extra Opcional** (`17:30–18:30`, `60–75 min`, solo en días sin tope) visible en Google Calendar como eventos `AVAILABILITY_FREE` color gris (`colorId: "8"`) y enlazado a una sola tarea menú semanal (`[OPT|<SIGLA>]`) sin generar deuda ni distorsionar `PPC`/`rho`.
+- **Consecuencias:** Piso semanal sostenible (`rho_base ≈ 0.51`) con opción inmediata de profundizar según `T` días restantes cuando hay energía.
+
+## ADR-010 · Estrategia 80/20, Diagnóstico Inicial y Flujo Teoría Breve -> Ejercicios
+- **Estado:** Aceptado (Piloto `FUNDAMENTALS`, 2026-12-15).
+- **Contexto:** En exámenes multiprueba extensos (ECF 110 preguntas), cubrir todos los ramos con igual profundidad desperdicia horas en temas de bajo peso mientras la lectura pasiva frena la práctica.
+- **Decisión:** Priorizar materias por peso (`Tier P0` primero = 84/110 preguntas en ECF), arrancar con un **Diagnóstico Inicial cronometrado** (20 preguntas oficiales) y estructurar cada unidad como: (1) Pre-test 5 ítems sin respuestas + ficha manuscrita breve (máx. 1 hoja) + mapa de páginas `FE Handbook` (`<= 40 min`), seguido por (2) Cuadernillo en 3 escalones (`1A -> 1B -> 2-3`) con `03_hints_graduados.pdf` separado (corte duro 15 min) y pautas aisladas en `vault_solutions\`.
+- **Consecuencias:** Foco estricto en mayor retorno de puntos y práctica activa guiada desde el primer día.
+
+## ADR-011 · Enrutamiento Multi-Calendario (`Horario` vs `<SIGLA>`) y Google Tasks Híbrido
+- **Estado:** Aceptado (Sistema General, 2026-12-17).
+- **Contexto:** Mezclar bloques horarios con hitos de examen en el calendario de un curso impide ocultar con 1 clic todos los bloques horarios cuando se quiere revisar solo evaluaciones/fechas clave. Asimismo, en móvil Google Tasks muestra por defecto una lista única (`Mis tareas`), dificultando priorizar cuando coexisten varios ramos.
+- **Decisión:**
+  1. **Calendarios:** Todo bloque o evaluación con **hora inicio–fin** (Core, Buffer, Audit, Opcional `FREE` y `<ID>-HITO-SLOT`) vive en `Horario`; los calendarios por ramo (`<SIGLA>`) alojan **únicamente eventos `allDay`** (`<ID>-HITO-ALLDAY` y ventanas como vacaciones).
+  2. **Google Tasks Híbrido:** La lista predeterminada `Mis tareas` (`~default`) centraliza todo lo ejecutable activo (`7–14 días`), buffers, auditorías, rutinas y menú opcional de todos los ramos con prefijos ordenables (`[P0|<SIGLA>]`, `[P1|<SIGLA>]`, `[BUF|<SIGLA>]`, `[AUDIT|<SIGLA>]`, `[OPT|<SIGLA>]`, `[RUTINA|<SIGLA>]`); las listas por curso (`<SIGLA>`) conservan únicamente hitos/pruebas con `deadlineDate` (`[HITO|<TIER>|<SIGLA>]`).
+- **Consecuencias:** Apagar `Horario` deja visibles solo hitos y ventanas por ramo; en móvil, `Mis tareas` ordenado por fecha concentra la ejecución diaria multi-ramo con prioridad legible al instante.
+
+## ADR-012 · Ciclo de Vida de *Config Freeze* por Periodo (Construcción Verano vs Semestre Regular)
+- **Estado:** Aceptado (Sistema General, 2026-12-17).
+- **Contexto:** El bloqueo estricto de configuración (`config_freeze_enabled: true`) protege las horas de estudio durante semestres regulares sobrecargados, pero en etapas de verano o construcción inicial con holgura horaria bloquea mejoras necesarias sobre flujos, skills y documentación operativa.
+- **Decisión:** Mantener `config_freeze_enabled: false` durante ciclos de verano o construcción inicial del sistema (`FUNDAMENTALS`), y activar `config_freeze_enabled: true` de forma obligatoria al iniciar cualquier semestre regular multi-ramo (manteniendo siempre activas las guardas contra calendarios `read_only`, borrados sin confirmar, eventos sin `wbs_id:` y edición de `04_error_log.md`).
+- **Consecuencias:** Iteración ágil cuando hay holgura sin perder protección determinista ni exponer integridad SSOT durante semestres exigentes.

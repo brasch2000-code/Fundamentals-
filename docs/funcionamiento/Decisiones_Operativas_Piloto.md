@@ -1,6 +1,6 @@
 # Decisiones Operativas del Piloto FUNDAMENTALS (ECF C2013/C2020)
 
-Este documento registra las decisiones operativas aprobadas para el piloto `FUNDAMENTALS` dentro de `academic-ops`, respetando el *Config Freeze* sobre `docs/wiki/` y `AGENTS.md` (los cambios duraderos de gobernanza se consolidan en la ventana del domingo `18:00`).
+Este documento registra las decisiones operativas aprobadas para el piloto `FUNDAMENTALS` y el sistema general dentro de `academic-ops` (ver consolidación oficial en `docs/wiki/01_registro_decisiones_adr.md`).
 
 ## ADR-009: Arquitectura Semanal en 3 Capas (Piso Sostenible + Buffer + Extra Opcional)
 
@@ -9,7 +9,7 @@ Este documento registra las decisiones operativas aprobadas para el piloto `FUND
 - **Decisión:** Estructurar la semana en **3 capas desacopladas** en lugar de sobrecargar 6 días fijos:
   1. **Capa 1 — Core (Lun–Vie, 10 bloques / 15 h/sem):** Dos bloques diarios fijos de 90 min (`10:00–11:30` Deep Work P0 y `15:00–16:30` Práctica / Insight). Piso mínimo aceptable: cumplir los bloques Core protege la trayectoria crítica sin fatiga.
   2. **Capa 2 — Buffer Semanal + Auditoría (Sáb 10:00–11:30 + Dom 18:00–18:45):** El sábado opera exclusivamente como **amortiguador CCPM** para absorber cualquier bloque `PARTIAL` o perdido Lun–Vie; si la semana cerró al 100%, se usa para adelantar ejercicios o descansar. El domingo a las `18:00` se ejecuta `/weekly-audit`.
-  3. **Capa 3 — Extra Opcional (tarde ~17:30–18:30/18:45, 60–75 min):** Para tener visibilidad inmediata ("llegar y hacer") sin inflar la carga comprometida (`rho_base = 16.5 / 32.5 = 0.51`), se agenda en Google Calendar (`FUNDAMENTALS`) como eventos `Libre` (`AVAILABILITY_FREE`, color gris Graphite `17:30–18:30`, solo en días sin tope) vinculados a una única tarea semanal `[FUND-OPT-W<N>]` en Google Tasks con el menú priorizado (0 deuda y 0 atraso si se omite). Se activa solo con energía disponible, respetando tope diario duro `<= 4.25 h/día` y priorización por días restantes `T`:
+  3. **Capa 3 — Extra Opcional (tarde ~17:30–18:30/18:45, 60–75 min):** Para tener visibilidad inmediata ("llegar y hacer") sin inflar la carga comprometida (`rho_base = 16.5 / 32.5 = 0.51`), se agenda en el calendario **`Horario`** como eventos `Libre` (`AVAILABILITY_FREE`, color gris Graphite `17:30–18:30`, solo en días sin tope) vinculados a una única tarea semanal `[OPT|FUND][FUND-OPT-W<N>]` en **`Mis tareas`** (`~default`) con el menú priorizado (0 deuda y 0 atraso si se omite). Se activa solo con energía disponible, respetando tope diario duro `<= 4.25 h/día` y priorización por días restantes `T`:
      - `T >= 7` días al próximo hito/cierre: ampliar ejercicios de la unidad P0 o adelantar teoría breve de la siguiente unidad.
      - `3 <= T <= 6`: resolver ejercicios de ayudantías vigentes y simulacros parciales.
      - `T <= 2`: prohibido material nuevo; solo Error Log, flashcards vencidas y Guía 80/20.
@@ -38,3 +38,9 @@ No se pre-agendan las 7 semanas completas ni se generan todos los cuadernillos p
 | **Bajo demanda (mitad de semana)** | Si terminas el material de la semana antes del viernes o quieres cambiar el orden. | Pides directamente generar el siguiente cuadernillo/unidad y se ajusta el WBS manteniendo la carga semanal. | Continuidad inmediata sin esperar al domingo. |
 
 *Nota sobre automatización (`schedule`):* En Antigravity también puedes programar recordatorios automáticos con `/schedule` para no olvidar el cierre o la auditoría del domingo, aunque la generación de PDFs y cambios en Calendar/Tasks siempre pasará por tu aprobación previa (*Planning Mode + Request review*).
+
+## ADR-011 y ADR-012: Enrutamiento `Horario` vs. `<SIGLA>`, Tasks Híbrido y *Config Freeze* Flexible
+
+- **Calendarios (`ADR-011`):** **Todo evento con horario inicio–fin** (bloques Core, Buffer, Audit, Opcionales grises `Libre` y las franjas horarias de pruebas `<ID>-HITO-SLOT`) vive en el calendario **`Horario`** para apagar todos los bloques horarios con 1 clic. Los calendarios por curso (`FUNDAMENTALS`, etc.) conservan **únicamente eventos Todo el día** (`<ID>-HITO-ALLDAY` y vacaciones).
+- **Google Tasks Híbrido (`ADR-011`):** La lista **`Mis tareas`** (`~default`) concentra todo lo ejecutable activo (`7–14 días`), buffers, rutinas y menú opcional de todos los ramos, ordenable en el teléfono por **fecha** gracias a prefijos consistentes (`[P0|<SIGLA>]`, `[P1|<SIGLA>]`, `[BUF|<SIGLA>]`, `[AUDIT|<SIGLA>]`, `[OPT|<SIGLA>]`, `[RUTINA|<SIGLA>]`). Las listas dedicadas por curso guardan solo los hitos/pruebas oficiales (`[HITO|P0|<SIGLA>]`) con `deadlineDate`.
+- **Ciclo de Config Freeze (`ADR-012`):** `config_freeze_enabled: false` permanece **desactivado durante este ciclo de verano/construcción** para poder refinar flujos, skills y reglas libremente, y se activará (`true`) al iniciar un semestre regular multi-ramo.

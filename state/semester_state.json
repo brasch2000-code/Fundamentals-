@@ -3,7 +3,8 @@
   "workspace_root": "D:\\Fundamentals",
   "timezone": "America/Santiago",
   "cycle": "2026-2027-VERANO-FUNDAMENTALS",
-  "config_freeze_enabled": true,
+  "config_freeze_enabled": false,
+  "config_freeze_policy_note": "Desactivado en ciclo verano/piloto FUNDAMENTALS para iterar libremente; activar (true) al iniciar semestre regular.",
   "git_sync": {
     "enabled": true,
     "remote": "origin",
@@ -28,6 +29,11 @@
       "Control_Automatico": "19d4973b23d858f8e7b0ff702e9517a6d49ddf078b682a76da88724084f62327@group.calendar.google.com",
       "Maquinas_Electricas": "48f4b384c418ce0dd9a06c2884abb38d2acf8347a02d5bf715ab6ce6a69a788b@group.calendar.google.com",
       "evalpro": "95caacbb90645d39f2c4313a40e2b1b7a6701f7c00ffe3c9ac166a462a5b77c7@group.calendar.google.com"
+    },
+    "calendar_routing": {
+      "timed_events_calendar": "Horario",
+      "allday_milestones_calendar": "COURSE_DEDICATED",
+      "rule": "Todos los bloques con hora inicio-fin (estudio, buffer, audit, opcionales Libre y HITO-SLOT) van en Horario; calendarios por curso llevan solo eventos Todo el dia (HITO-ALLDAY y ventanas)."
     }
   },
   "google_tasks_lists": {
@@ -35,6 +41,18 @@
     "FUNDAMENTALS": "2UmGLzH9WmNAOGYS",
     "Congelado_Post_Crisis": "rjJ6enguYqGB0-OU",
     "Mis_tareas": "~default"
+  },
+  "tasks_routing": {
+    "active_7_14d_list": "Mis_tareas",
+    "milestone_deadlines_list": "COURSE_DEDICATED",
+    "title_prefixes": {
+      "milestone": "[HITO|<TIER>|<SIGLA>]",
+      "active": "[<TIER>|<SIGLA>]",
+      "buffer": "[BUF|<SIGLA>]",
+      "audit": "[AUDIT|<SIGLA>]",
+      "routine": "[RUTINA|<SIGLA>]",
+      "optional": "[OPT|<SIGLA>]"
+    }
   },
   "capacity_policy": {
     "net_autonomous_hours_week": 32.5,

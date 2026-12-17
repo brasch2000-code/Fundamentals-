@@ -41,33 +41,35 @@ El color en Google Calendar codifica **modo cognitivo y criticidad SRE**, nunca 
 | **`9`** | Blueberry | `DEEP_WORK` en cursos `P1: CRITICAL` |
 | **`7`** | Peacock | `SHALLOW_WORK` / lotes mecánicos (formato, triaje, trámites) |
 | **`10`** | Basil | `Weekly Capacity Buffer` y `Project Buffer` (absorción de replanificación) |
-| **`8`** | Graphite | Clases presenciales, traslados y compromisos fijos |
+| **`8`** | Graphite | Clases presenciales, traslados, compromisos fijos y bloques `OPTIONAL_EXTRA` (`AVAILABILITY_FREE`) |
 
-### Regla de Doble Evento para Hitos Nivel 2
-Cada evaluación o hito oficial (Nivel 2) se materializa en Calendar con **dos eventos enlazados**:
-1. **`<ID>-HITO-ALLDAY`**: Evento de día completo (`allDay: true`, `availability: "AVAILABILITY_FREE"`). Sirve como marcador visual superior sin bloquear el día.
-2. **`<ID>-HITO-SLOT`**: Evento con horario real (`availability: "AVAILABILITY_BUSY"`).
+### Regla de Doble Evento y Enrutamiento Multi-Calendario (`ADR-011`)
+Todo bloque o hito con **hora de inicio y fin** va en el calendario **`Horario`** (para permitir apagar todos los bloques horarios con 1 clic en la vista móvil/web), mientras los calendarios por curso (`<SIGLA>`) alojan **solo eventos `allDay`**. Cada evaluación o hito oficial (Nivel 2) crea **dos eventos enlazados**:
+1. **`<ID>-HITO-ALLDAY`** (en el calendario del curso `<SIGLA>`): Evento de día completo (`allDay: true`, `availability: "AVAILABILITY_FREE"`). Sirve como marcador visual sin bloquear el día.
+2. **`<ID>-HITO-SLOT`** (en el calendario **`Horario`**): Evento con horario real (`availability: "AVAILABILITY_BUSY"`).
    - **Regla horaria:** Default `≥ 17:30` para **I1, I2 y controles**.
    - **Regla de seguridad:** Para **I3, exámenes finales o cualquier horario distinto**, **abortar creación automática y preguntar explícitamente al usuario** antes de agendar.
 
 ---
 
-## 3. Inventario de Calendarios y Listas de Google Tasks
+## 3. Inventario de Calendarios y Google Tasks Híbrido (`ADR-011`)
 
-La política de permisos se declara en `state\semester_state.json` y es aplicada por `.agents\guard_mcp.py`:
+La política de permisos y enrutamiento se declara en `state\semester_state.json` y es aplicada por `.agents\guard_mcp.py`:
 
 ### Calendarios
 - **Solo lectura (`read_only`):** Incluye `Planning, Efficiency` (y calendarios personales/externos de referencia). El agente los consulta para detectar colisiones (`list_events` / `suggest_time`), pero tiene **prohibido crear, modificar o borrar** eventos en ellos.
 - **Lectura y escritura (`read_write`):**
-  - `FUNDAMENTALS`
-  - `Horario`
-  - `Ayudantias`
+  - `Horario`: **Todos los eventos con horario** (bloques Core, Buffer, Audit, Opcionales `FREE`, clases y `<ID>-HITO-SLOT` de exámenes/entregas).
+  - `FUNDAMENTALS` (y futuros `<SIGLA>`): **Solo eventos Todo el día (`allDay`)** — hitos `<ID>-HITO-ALLDAY` y ventanas largas (como vacaciones).
+  - `Ayudantias`: Módulos propios de ayudantías cuando corresponda.
 
-### Listas de Google Tasks
+### Listas de Google Tasks (Modelo Híbrido Móvil)
+- `Mis tareas` (`~default`) — Vista principal unificada en el teléfono (orden **"Por fecha"** + filtro opcional **★ Destacadas**): concentra **todas las tareas ejecutables activas (7–14 días)**, buffers, auditorías, rutinas recurrentes y menú semanal opcional de **todos los ramos**, identificadas con prefijo de prioridad y ramo:
+  - `[P0|<SIGLA>][WBS-ID] ...` / `[P1|<SIGLA>][WBS-ID] ...` (bloques y entregables activos)
+  - `[BUF|<SIGLA>]`, `[AUDIT|<SIGLA>]`, `[RUTINA|<SIGLA>]`, `[OPT|<SIGLA>]`
+- `<SIGLA>` (ej. `FUNDAMENTALS`) — Guarda **únicamente hitos oficiales / pruebas / entregas** de largo plazo con `deadlineDate` y prefijo `[HITO|<TIER>|<SIGLA>][WBS-ID] ...`.
 - `00-INBOX` — Captura rápida sin clasificar para triaje posterior.
-- `FUNDAMENTALS` — Hitos y paquetes operativos del curso piloto.
 - `Congelado_Post_Crisis` — Cuarentena de ítems diferidos durante Modo Emergencia.
-- `Mis tareas` — Lista general predeterminada.
 
 ---
 

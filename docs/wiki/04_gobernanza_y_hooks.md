@@ -32,12 +32,12 @@ El script `.agents\guard_mcp.py` evalúa la llamada de forma determinista y emit
 
 ---
 
-## 3. Ciclo de Vida de `config_freeze_enabled`
+## 3. Ciclo de Vida de `config_freeze_enabled` (`ADR-012`)
 
-Para erradicar la "meta-productividad" (gastar horas de estudio ajustando prompts, scripts o reglas), el parámetro `config_freeze_enabled` en `state\semester_state.json` gobierna las ediciones del sistema:
+Para equilibrar agilidad en construcción inicial con estabilidad durante semestres regulares exigentes, el parámetro `config_freeze_enabled` en `state\semester_state.json` opera en dos regímenes:
 
-- **Ventana congelada (`true`):** **Lunes 00:00 a Domingo 17:59 (`America/Santiago`)**, y **100% del tiempo** durante semanas de certámenes o Modo Emergencia activo. Cualquier idea de mejora detectada en la semana se anota en el backlog de sistema sin tocar código ni reglas.
-- **Ventana de mantenimiento:** **Domingos 18:00–18:30** inmediatamente después de cerrar `/weekly-audit` (máximo 30 min/semana). Solo en esta ventana (o bajo aprobación explícita en mantenimiento programado) se descongela temporalmente, se aplican ajustes aprobados, se ejecutan tests y se vuelve a activar `config_freeze_enabled: true`.
+- **Modo Construcción / Verano (`config_freeze_enabled: false`):** Activo durante periodos de verano o implementación (como el piloto `FUNDAMENTALS`) cuando existe holgura horaria para iterar libremente sobre skills, reglas y flujos. Las guardas duras de integridad (`read_only`, `wbs_id:`, `force_ask` en borrados y protección de `04_error_log.md`) siguen **100% activas**.
+- **Modo Semestre Regular (`config_freeze_enabled: true`):** Se activa al iniciar un semestre regular multi-ramo. Bloquea escrituras en gobernanza/skills de **Lunes 00:00 a Domingo 17:59 (`America/Santiago`)** (y 100% en certámenes/Modo Emergencia), habilitando cambios solo en la ventana dominical (**18:00–18:30**) tras `/weekly-audit`.
 
 ---
 

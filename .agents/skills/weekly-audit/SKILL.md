@@ -9,7 +9,7 @@ description: Executes the Sunday 18:00 weekly audit with a 14-day lookahead and 
 1. **Paso 0 obligatorio:** Ejecutar `python scripts\scan_changes.py` antes de auditar o planificar para detectar archivos `NEW`, `MODIFIED`, `DELETED` y `DUPLICATE`.
 2. **Horizonte dual:** Lookahead de **14 días** para detectar hitos/colisiones, agendamiento efectivo de **7 días**.
 3. **Capacidad y Kingman:** Respetar estrictamente `kingman_rho_cap <= 0.80`, `max_scheduled_hours_week <= 26.0`, `wip_deliverables_limit <= 3`, `deep_work_daily_max_blocks <= 2`, `max_high_density_hours_day <= 4.0`, paquetes de `45–90 min` (`45/10 o 50/10`), `blackout_windows` (`study_hours: 0`), `avoid_night_study: true` y `sleep_floor_hours: 7.5`.
-4. **Calendarios `read_only` vs `read_write`:** Jamás crear, editar o borrar eventos en calendarios `read_only`. Todo bloque de estudio va con `eventType: "DEFAULT"`, `availability: "AVAILABILITY_BUSY"`, y bloque YAML al pie de `description` con `wbs_id:`. Weekly Buffers usan `colorId: "10"`.
+4. **Calendarios `read_only` vs `read_write` y Enrutamiento (`ADR-011`):** Jamás crear, editar o borrar eventos en calendarios `read_only`. Todo evento con horario (Core, Buffer `colorId: "10"`, Audit `colorId: "7"`, Opcionales `AVAILABILITY_FREE` `colorId: "8"`) se agenda en **`Horario`** con `eventType: "DEFAULT"` y bloque YAML al pie de `description` (`wbs_id:`, `task_id:`, `course:`, `mode:`, `tier:`, `dod:`). Las tareas activas (`7–14 d`), buffers y menús opcionales se crean en **`Mis tareas`** (`~default`) con prefijo `[P0|<SIGLA>]` / `[P1|<SIGLA>]` / `[BUF|<SIGLA>]` / `[AUDIT|<SIGLA>]` / `[OPT|<SIGLA>]`.
 5. **Planning Mode + Request Review:** Presentar el plan semanal completo en un **Artifact** y esperar aprobación explícita del usuario antes de aplicar cambios en Google Calendar o Google Tasks.
 6. **ADRs selectivos:** Proponer ADRs en `docs/wiki/01_registro_decisiones_adr.md` **únicamente** para fricciones recurrentes o cambios de política aprobados.
 7. **PowerShell + `python`:** Todos los comandos locales en Windows PowerShell 5.1 usan `python` exclusivamente (no usar otros alias de intérprete, schedulers Unix ni comandos POSIX).
@@ -66,7 +66,7 @@ Solo si se identifican fricciones recurrentes o cambios estructurales aprobados,
 Generar un **Artifact** (`RequestFeedback: true`) detallando:
 - Resumen de métricas (`PPC`, `RFV`, `Churn`, `Fever Chart`, `UTIL` vs `FRICCION`) y hallazgos de `scan_changes.py`.
 - Propuesta de cronograma de 7 días (bloques `DEEP_WORK`, `DEEP_WORK_OR_INSIGHT`, `Weekly Buffer` con `colorId: "10"`, y `DoD` por paquete).
-- Diff exacto de eventos en Calendar (`read_write` solamente) y tareas en Google Tasks (`[WBS-ID] ...`, sin `parentTaskId`).
+- Diff exacto de eventos en Calendar (`Horario` para bloques horarios/opcionales; calendarios por curso solo `allDay`) y tareas en **`Mis tareas` (`~default`)** con prefijo `[<TIER>|<SIGLA>][WBS-ID]` (sin `parentTaskId`).
 - Propuesta de ADR (solo si aplica).
 
 **Detenerse y esperar aprobación explícita del usuario.**
@@ -75,7 +75,7 @@ Generar un **Artifact** (`RequestFeedback: true`) detallando:
 
 ## Paso 5 — Aplicación del Diff, Telemetría y Cierre Git
 Una vez aprobado:
-1. Aplicar los cambios aprobados en Google Calendar (`eventType: "DEFAULT"`, `availability: "AVAILABILITY_BUSY"`, bloque YAML con `wbs_id:`, `task_id:`, `course:`, `mode:`, `tier:`, `dod:` al pie de `description`) y Google Tasks.
+1. Aplicar los cambios aprobados en Google Calendar **`Horario`** (`eventType: "DEFAULT"`, `availability: "AVAILABILITY_BUSY"` en Core/Buffer/Audit o `"AVAILABILITY_FREE"` `colorId: "8"` en `OPTIONAL_EXTRA`, y bloque YAML al pie de `description`) y Google Tasks (**`Mis tareas`** `~default` para todo lo ejecutable `7–14 d`).
 2. Persistir cambios en `state/semester_state.json`, `state/wbs_backlog.json` y agregar la entrada semanal en `weekly_audits` de `logs/system_telemetry.json`.
 3. Si se aprobó un ADR, registrarlo en `docs/wiki/01_registro_decisiones_adr.md`.
 4. Si `git_sync.push_on_closure` es `true` y existe remoto `origin`:

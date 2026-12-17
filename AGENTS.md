@@ -5,18 +5,20 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 ## 1. Entorno, SSOT y Topología
 - **Local-First SSOT:** Fuente única en `D:\Fundamentals` (`state\`, `logs\`).
 - **Plataforma:** Windows nativo (PowerShell 5.1) y `python`. Prohibido Linux, WSL, `python3` o `cron`.
-- **Monorepo único:** `courses\<SIGLA>\` (`raw\actual\`, `raw\otros_semestres\`, `workspace\`, `output_pdf\`) + `vault_solutions\<SIGLA>\`. Excepción única: laboratorios pesados de código/simulación pueden vivir en repos externos enlazados en `state\wbs_backlog.json`.
-- **Aprobación:** **Planning Mode** + **`Request review`** obligatorio antes de cambios MCP o artefactos. Prohibido `Shift+A` masivo.
+- **Monorepo:** `courses\<SIGLA>\` (`raw\actual\`, `raw\otros_semestres\`, `workspace\`, `output_pdf\`) + `vault_solutions\<SIGLA>\`. Labs pesados de código/simulación pueden vivir en repos externos enlazados en `state\wbs_backlog.json`.
+- **Aprobación:** **Planning Mode + Request review** obligatorio antes de cambios MCP/artefactos. Sin `Shift+A`.
 
 ## 2. Frontera Humano-Agente y Salida
 - **Carga germana:** Prohibido generar resúmenes narrativos o "clases extensas". El estudiante deriva, resuelve y falla en papel.
 - **Error Log:** `04_error_log.md` es **solo lectura** para el agente.
 - **Salida única PDF:** Todo material de estudio se compila vía Typst (`python scripts\compile_pdf.py`) con **0 errores matemáticos**.
 
-## 3. Multi-Calendario, Doble Evento y YAML
-- **Permisos:** Respetar `read_only` (incl. `Planning, Efficiency`) vs. `read_write` (`FUNDAMENTALS`, `Horario`, `Ayudantias`) en `state\semester_state.json`.
-- **Doble Evento (Nivel 2):** Crear `<ID>-HITO-ALLDAY` (todo el día, libre) + `<ID>-HITO-SLOT` (ocupado; default `>= 17:30` en I1/I2/controles; **abortar y preguntar** en I3/finales/horarios distintos).
-- **YAML en `description`:** Obligatorio al pie de todo evento creado: `wbs_id:`, `task_id:`, `course:`, `mode:`, `tier:`, `dod:`.
+## 3. Multi-Calendario, Doble Evento, Tasks y YAML
+- **Permisos:** Respetar `read_only` (incl. `Planning, Efficiency`) vs `read_write` (`FUNDAMENTALS`, `Horario`, `Ayudantias`) en `semester_state.json`.
+- **Calendar:** Todo evento con hora (estudio, buffer, audit, opcional `Libre`, `<ID>-HITO-SLOT`) va en `Horario`. Cursos (`<SIGLA>`) llevan solo `allDay` (`<ID>-HITO-ALLDAY`, ventanas).
+- **Doble Evento (Nivel 2):** `<ID>-HITO-ALLDAY` (`<SIGLA>`, libre) + `<ID>-HITO-SLOT` (`Horario`, ocupado; `>= 17:30` en I1/I2/controles; **abortar y preguntar** en I3/finales/otros horarios).
+- **Tasks Híbrido:** `Mis tareas` (`~default`) guarda activos `7–14 d` (`[P0|<SIGLA>]`, `[BUF|<SIGLA>]`, `[OPT|<SIGLA>]`); listas de curso guardan solo hitos (`deadlineDate`, `[HITO|P0|<SIGLA>]`).
+- **YAML:** Pie obligatorio en todo evento: `wbs_id:`, `task_id:`, `course:`, `mode:`, `tier:`, `dod:`.
 
 ## 4. Capacidad y Crono-Arquitectura
 - **Límites:** Paquetes 45–90 min (tramos 45/10 o 50/10), `rho <= 0.80` (`<= 26 h/sem`), `WIP <= 3`, máx. 2 bloques analíticos en pico circadiano + 1 opcional baja densidad (`<= 4 h/día` alta densidad). Evitar estudio nocturno; proteger 7.5–8 h de sueño.
@@ -29,9 +31,9 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 4. **Evaluación:** Síntesis a libro cerrado -> Guía 80/20 PDF -> Simulacro cronometrado.
 
 ## 6. Higiene, Gobernanza y Sync Multi-PC
-- **Higiene y Telemetría:** `python scripts\scan_changes.py`; Telemetría Híbrida integrada **solo** en `/daily-replan` (prohibido diarios paralelos).
-- **Config Freeze:** Con `config_freeze_enabled: true`, prohibido editar gobernanza/skills/hooks/MCP Lun 00:00–Dom 17:59 (`America/Santiago`).
-- **GitHub Multi-PC (`https://github.com/brasch2000-code/Fundamentals-.git`):** `git pull --rebase` al iniciar; **siempre que se creen o modifiquen archivos versionados** (y al cerrar `/daily-replan` o `/weekly-audit`), ejecutar `git commit` + `git push`. Prohibido commitear `raw/`, `Respaldo/`, `vault_solutions/` o `mcp_config.json`.
+- **Higiene y Telemetría:** `python scripts\scan_changes.py`; Telemetría integrada **solo** en `/daily-replan` (sin diarios paralelos).
+- **Config Freeze:** `false` en verano/construcción; con `true` (semestre regular), bloquea editar gobernanza/skills/hooks/MCP Lun 00:00–Dom 17:59 (`America/Santiago`).
+- **GitHub Multi-PC (`https://github.com/brasch2000-code/Fundamentals-.git`):** `git pull --rebase` al iniciar; tras crear/editar archivos versionados y al cerrar `/daily-replan` o `/weekly-audit`, `git commit` + `git push`. Excluir `raw/`, `Respaldo/`, `vault_solutions/`, `mcp_config.json`.
 
 ## 7. Índice Wiki (`docs/wiki/`)
 - [00 Arquitectura y Frontera](docs/wiki/00_arquitectura_y_frontera.md)
