@@ -1,4 +1,4 @@
-# 01 · Registro de Decisiones Arquitectónicas (ADR-001 a ADR-012)
+# 01 · Registro de Decisiones Arquitectónicas (ADR-001 a ADR-014)
 
 > **Propósito:** Documentar las decisiones fundacionales de `academic-ops`, su contexto empírico y las restricciones operativas que imponen sobre el repositorio y los agentes.
 
@@ -81,3 +81,18 @@
 - **Contexto:** El bloqueo estricto de configuración (`config_freeze_enabled: true`) protege las horas de estudio durante semestres regulares sobrecargados, pero en etapas de verano o construcción inicial con holgura horaria bloquea mejoras necesarias sobre flujos, skills y documentación operativa.
 - **Decisión:** Mantener `config_freeze_enabled: false` durante ciclos de verano o construcción inicial del sistema (`FUNDAMENTALS`), y activar `config_freeze_enabled: true` de forma obligatoria al iniciar cualquier semestre regular multi-ramo (manteniendo siempre activas las guardas contra calendarios `read_only`, borrados sin confirmar, eventos sin `wbs_id:` y edición de `04_error_log.md`).
 - **Consecuencias:** Iteración ágil cuando hay holgura sin perder protección determinista ni exponer integridad SSOT durante semestres exigentes.
+
+## ADR-013 · Estructura Modular `estudio\` por Tramo, Planes Maestro/Semanal y `Soluciones\` en PDF
+- **Estado:** Aceptado (Piloto `FUNDAMENTALS`, 2026-12-19).
+- **Contexto:** Concentrar todos los PDFs en un único `output_pdf\` plano y aislar nuestras pautas generadas en Markdown dentro de `vault_solutions\` (cuatro carpetas lejos del cuadernillo) generó fricción real en el Día 1 y obligó al estudiante a buscar información dispersa, incluyendo no tener el `FE Handbook` a mano durante el diagnóstico.
+- **Decisión:** Reemplazar `output_pdf\` por `courses\<SIGLA>\estudio\`:
+  1. `00_General\` centraliza `00_Plan_Maestro_<SIGLA>.pdf`, `Plan_Semanal\Plan_Semana_<NN>.pdf`, perfil del evaluador, diagnóstico inicial, copia local de referencia del Handbook (excluida de Git vía `.gitignore`) y `Soluciones\`.
+  2. Cada tramo/ramo tiene su propia carpeta (`<NN>_<modulo>_<SIGLA>_<nombre>\`) con su guía, hints graduados y subcarpeta `Soluciones\` conteniendo las pautas **compiladas en PDF**.
+  3. `workspace\fuentes\` guarda los `.md` fuente y `vault_solutions\<SIGLA>\` queda reservado a solucionarios originales pesados del corpus bruto.
+- **Consecuencias:** Fricción cero al abrir una carpeta de estudio (`1 tramo = 1 carpeta`, todo PDF), acceso inmediato al Handbook en práctica, y visibilidad simple mediante un Plan Maestro y un Plan Semanal en PDF.
+
+## ADR-014 · Guía de Estudio en 5 Bloques con Repaso Teórico Estructurado y Clave de Pre-Test
+- **Estado:** Aceptado (Piloto `FUNDAMENTALS`, 2026-12-19).
+- **Contexto:** Tras probar el primer cuadernillo de `EYP1113`, el estudiante validó la tabla de gatillos y la práctica graduada (`1A -> 1B -> 2–3`), pero detectó dos falencias críticas: (a) el Pre-Test de Página 1 quedaba sin responder dentro del propio documento, y (b) el repaso teórico era demasiado escueto para una guía de estudio real sobre materias cursadas años atrás.
+- **Decisión:** Estandarizar cada `01_Guia_Estudio_<SIGLA>.pdf` en **5 bloques fijos**: (1) Pre-Test Conceptual aislado en Página 1, (2) **Repaso Teórico Estructurado** amplio y modular (intuición, significado de símbolos, condiciones de borde, micro-ejemplos y páginas exactas del Handbook, **sin prosa narrativa pasiva**), (3) **Clave Rápida del Pre-Test** en página separada tras la teoría, (4) Tabla de Gatillos (10 s) y (5) Práctica Graduada (`1A -> 1B -> 2–3`) con `02_Hints_Graduados_<SIGLA>.pdf` y `Soluciones\03_Pauta_<SIGLA>.pdf` en la misma carpeta.
+- **Consecuencias:** Cierra el ciclo de calibración del Pre-Test dentro de la guía, repone bases teóricas operativas para ramos antiguos y mantiene intacta la práctica activa guiada.

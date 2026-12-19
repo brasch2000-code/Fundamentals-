@@ -46,7 +46,7 @@ Para equilibrar agilidad en construcción inicial con estabilidad durante semest
 | Script | Invocación (Windows PowerShell) | Función y contrato |
 | :--- | :--- | :--- |
 | **`scan_changes.py`** | `python scripts\scan_changes.py` | Escanea cambios recientes en `courses\*\raw\` y actualiza `state\file_manifest.json` (ignorado en Git) para alimentar la Telemetría Híbrida de `/daily-replan` sin inspecciones manuales costosas. |
-| **`compile_pdf.py`** | `python scripts\compile_pdf.py <ruta_fuente> [ruta_salida]` | Compila fuentes de estudio a PDF en `output_pdf\` mediante **Typst** y verifica **`0` errores matemáticos** antes de liberar el documento al estudiante. |
+| **`compile_pdf.py`** | `python scripts\compile_pdf.py --input <fuente> --output <pdf>` | Compila fuentes de estudio a PDF en `estudio\` mediante **Typst** y verifica **`0` errores matemáticos** antes de liberar el documento al estudiante. |
 
 > **Regla de entorno:** Ejecutar siempre con `python` nativo en PowerShell 5.1. Nunca usar `python3`, comandos POSIX ni `cron`.
 
@@ -71,8 +71,8 @@ El repositorio privado en GitHub (`https://github.com/brasch2000-code/Fundamenta
    ```
 
 ### Qué Se Versiona vs. Qué Permanece Local (`.gitignore`)
-- **Versionado en GitHub privado:** `AGENTS.md`, `docs\`, `state\semester_state.json`, `state\wbs_backlog.json`, `logs\`, `.agents\`, `scripts\`, `tests\`, `courses\*\workspace\`, `courses\*\output_pdf\`.
-- **Excluido estrictamente (`.gitignore`):** `Respaldo/`, `courses/*/raw/`, `vault_solutions/`, `state/file_manifest.json`, multimedia/comprimidos (`*.mp4`, `*.zip`, etc.), entornos Python (`.venv/`, `__pycache__/`) y secretos (`mcp_config.json`, `.env`, `*.secret`).
+- **Versionado en GitHub privado:** `AGENTS.md`, `docs\`, `state\semester_state.json`, `state\wbs_backlog.json`, `logs\`, `.agents\`, `scripts\`, `tests\`, `courses\*\workspace\`, `courses\*\estudio\` (excluyendo copias de `FE_Handbook*.pdf`).
+- **Excluido estrictamente (`.gitignore`):** `Respaldo/`, `courses/*/raw/`, `courses/*/estudio/**/FE_Handbook*.pdf`, `vault_solutions/`, `state/file_manifest.json`, multimedia/comprimidos (`*.mp4`, `*.zip`, etc.), entornos Python (`.venv/`, `__pycache__/`) y secretos (`mcp_config.json`, `.env`, `*.secret`).
 
 ### Aprovisionamiento de una PC Windows Nueva
 1. Instalar **Python**, **Typst**, **Git** y **Anki** (con FSRS activado).

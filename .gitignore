@@ -1,6 +1,7 @@
 # Respaldos locales y material crudo pesado (no subir a GitHub)
 Respaldo/
 courses/*/raw/
+courses/*/estudio/**/FE_Handbook*.pdf
 vault_solutions/
 state/file_manifest.json
 

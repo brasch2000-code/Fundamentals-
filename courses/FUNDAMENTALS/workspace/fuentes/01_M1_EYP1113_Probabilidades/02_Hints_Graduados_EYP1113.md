@@ -1,6 +1,6 @@
 # Hints Graduados — Unidad 1: `EYP1113` (`P2–P6`)
 
-> **REGLA DE CORTE DURO (15 MINUTOS):** Intenta el problema en papel en silencio. Solo abre el **Nivel 1** tras 15 minutos reales de bloqueo (o si llevas >3 min sin arrancar). Avanza de a **un nivel** (`Nivel 1 -> Nivel 2 -> Nivel 3`); el **Nivel 4** solo da chequeos parciales sin revelar la respuesta final (aislada en `vault_solutions/FUNDAMENTALS/01_pauta_EYP1113.md`).
+> **REGLA DE CORTE DURO (15 MINUTOS):** Intenta el problema en papel en silencio. Solo abre el **Nivel 1** tras 15 minutos reales de bloqueo (o si llevas >3 min sin arrancar). Avanza de a **un nivel** (`Nivel 1 -> Nivel 2 -> Nivel 3`); el **Nivel 4** solo da chequeos parciales sin revelar la respuesta final (aislada en `Soluciones\03_Pauta_EYP1113.pdf` dentro de esta misma carpeta).
 
 ---
 

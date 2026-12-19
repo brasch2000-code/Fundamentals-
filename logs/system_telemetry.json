@@ -1,8 +1,46 @@
 {
   "schema_version": "1.0",
   "cycle": "2026-2027-VERANO-FUNDAMENTALS",
-  "daily_closures": [],
+  "daily_closures": [
+    {
+      "date": "2026-12-17",
+      "reported_on": "2026-12-19",
+      "blocks": [
+        {
+          "wbs_id": "FUND-S1.1",
+          "status": "DONE",
+          "utility": "UTIL",
+          "notes": "Diagnostico Inicial completado (7 seguras, 4 buscando en internet sin Handbook a mano, 3 azar, 6 malas). Formato PDF con ajustes menores de vinetas y saltos de pagina corregidos."
+        },
+        {
+          "wbs_id": "FUND-S1.2",
+          "status": "PARTIAL",
+          "utility": "FRICCION",
+          "rfv": "FRICCION_ARTEFACTO_Y_CARPETAS",
+          "ready_to_resume": "Abrir estudio/01_M1_EYP1113_Probabilidades/01_Guia_Estudio_EYP1113.pdf (formato nuevo de 5 bloques con repaso teorico amplio y clave de Pre-Test) + FE_Handbook_10-1_Version_ECF.pdf pp.63-84",
+          "notes": "Friccion resuelta via ADR-013 (estructura estudio/ por tramo con Soluciones/ PDF y Plan Maestro/Semanal) y ADR-014 (guia en 5 bloques con repaso teorico amplio y clave de Pre-Test)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "reported_on": "2026-12-19",
+      "blocks": [],
+      "notes": "Sin estudio ejecutado el Dia 2; pendiente trasladado por el estudiante al fin de semana (Sab 19 / Dom 20) y reestructuracion formal en Weekly Audit Dom 20 dic 18:00."
+    }
+  ],
   "weekly_audits": [],
-  "artifact_utility_summary": {},
+  "artifact_utility_summary": {
+    "diagnostico_inicial": {
+      "UTIL": 1,
+      "NEUTRO": 0,
+      "FRICCION": 0
+    },
+    "cuadernillo_unidad_v1": {
+      "UTIL": 0,
+      "NEUTRO": 0,
+      "FRICCION": 1
+    }
+  },
   "emergency_activations": []
 }

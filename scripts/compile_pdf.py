@@ -39,6 +39,10 @@ _SIMPLE_MATH_SYMBOLS: dict[str, str] = {
     "Leftrightarrow": "<=>",
     "iff": "<=>",
     "infty": "infinity",
+    "circ": "degree",
+    "degree": "degree",
+    "mid": "bar.v",
+    "parallel": "bar.v.double",
     "nabla": "nabla",
     "partial": "partial",
     "sum": "sum",
@@ -559,6 +563,29 @@ def markdown_to_typst_body(md_text: str) -> str:
             i += 1
             continue
 
+        # Explicit page break directive
+        if stripped == "<!-- pagebreak -->":
+            out.append("#pagebreak()")
+            i += 1
+            continue
+
+        # Non-breakable block directive
+        if stripped == "<!-- keep-start -->":
+            keep_lines: list[str] = []
+            i += 1
+            while i < n and lines[i].strip() != "<!-- keep-end -->":
+                keep_lines.append(lines[i])
+                i += 1
+            if i < n and lines[i].strip() == "<!-- keep-end -->":
+                i += 1
+            inner_typ = markdown_to_typst_body("\n".join(keep_lines))
+            out.append(f"#block(breakable: false)[\n{inner_typ}\n]")
+            continue
+
+        if stripped == "<!-- keep-end -->":
+            i += 1
+            continue
+
         # Horizontal rule
         if re.fullmatch(r"(?:-{3,}|\*{3,}|_{3,})", stripped):
             out.append("#line(length: 100%, stroke: 0.5pt + luma(200))")
@@ -610,6 +637,32 @@ def markdown_to_typst_body(md_text: str) -> str:
             out.append(f"#quote(block: true)[\n{inner_typ}\n]")
             continue
 
+        # Multiple-choice option block (at least 2 consecutive a)-d) bullets)
+        mc_match = re.match(r"^\s*[-*+]\s+([a-dA-D]\))\s+(.*)$", line)
+        if mc_match:
+            mc_items: list[tuple[str, str]] = []
+            j = i
+            while j < n:
+                m_opt = re.match(r"^\s*[-*+]\s+([a-dA-D]\))\s+(.*)$", lines[j])
+                if not m_opt:
+                    break
+                mc_items.append((m_opt.group(1), m_opt.group(2).strip()))
+                j += 1
+            if len(mc_items) >= 2:
+                grid_rows = ",\n    ".join(
+                    f"[*{label}*], [{_convert_inline(body_text)}]"
+                    for label, body_text in mc_items
+                )
+                out.append(
+                    "#block(inset: (left: 10pt), above: 4pt, below: 6pt)[\n"
+                    "  #grid(columns: (20pt, 1fr), row-gutter: 4pt, column-gutter: 4pt,\n"
+                    f"    {grid_rows},\n"
+                    "  )\n"
+                    "]"
+                )
+                i = j
+                continue
+
         # Lists (bullet or numbered)
         bullet_match = re.match(r"^(\s*)[-*+]\s+(.*)$", line)
         num_match = re.match(r"^(\s*)\d+[.)]\s+(.*)$", line)
@@ -645,6 +698,7 @@ def markdown_to_typst_body(md_text: str) -> str:
                 or re.match(r"^(`{3,}|~{3,})", cs)
                 or re.match(r"^(\s*)[-*+]\s+", cur)
                 or re.match(r"^(\s*)\d+[.)]\s+", cur)
+                or cs in {"<!-- pagebreak -->", "<!-- keep-start -->", "<!-- keep-end -->"}
                 or re.fullmatch(r"(?:-{3,}|\*{3,}|_{3,})", cs)
                 or ("|" in cur and i + 1 < n and _is_table_separator(lines[i + 1]) is not None)
             ):
@@ -792,6 +846,15 @@ def compile_to_pdf(
         else:
             md_text = src_path.read_text(encoding="utf-8")
             doc_title = _derive_title([src_path], title)
+            md_lines = md_text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+            first_idx = 0
+            while first_idx < len(md_lines) and not md_lines[first_idx].strip():
+                first_idx += 1
+            if first_idx < len(md_lines) and re.match(r"^#\s+.+$", md_lines[first_idx].strip()):
+                next_idx = first_idx + 1
+                if next_idx < len(md_lines) and not md_lines[next_idx].strip():
+                    next_idx += 1
+                md_text = "\n".join(md_lines[:first_idx] + md_lines[next_idx:])
             body = markdown_to_typst_body(md_text)
             typ_source = _build_full_typst_document(body, doc_title)
             qa_source = body

@@ -5,11 +5,11 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 ## 1. Entorno, SSOT y Topología
 - **Local-First SSOT:** Fuente única en `D:\Fundamentals` (`state\`, `logs\`).
 - **Plataforma:** Windows nativo (PowerShell 5.1) y `python`. Prohibido Linux, WSL, `python3` o `cron`.
-- **Monorepo:** `courses\<SIGLA>\` (`raw\actual\`, `raw\otros_semestres\`, `workspace\`, `output_pdf\`) + `vault_solutions\<SIGLA>\`. Labs pesados de código/simulación pueden vivir en repos externos enlazados en `state\wbs_backlog.json`.
+- **Monorepo:** `courses\<SIGLA>\` (`raw\`, `workspace\`, `estudio\` con `00_General\` + `<tramo>\Soluciones\`) + `vault_solutions\` (corpus bruto). Repos externos solo para labs pesados en `wbs_backlog.json`.
 - **Aprobación:** **Planning Mode + Request review** obligatorio antes de cambios MCP/artefactos. Sin `Shift+A`.
 
 ## 2. Frontera Humano-Agente y Salida
-- **Carga germana:** Prohibido generar resúmenes narrativos o "clases extensas". El estudiante deriva, resuelve y falla en papel.
+- **Carga germana:** Sin prosa narrativa extensa. El estudiante deriva, resuelve y falla en papel.
 - **Error Log:** `04_error_log.md` es **solo lectura** para el agente.
 - **Salida única PDF:** Todo material de estudio se compila vía Typst (`python scripts\compile_pdf.py`) con **0 errores matemáticos**.
 
@@ -26,7 +26,7 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 
 ## 5. Micro-Mecánica STEM (4 Etapas)
 1. **Calibración:** Paso 0 Perfil del Profesor + No-Suposición (parsear sub-ítems) + progreso dual (`Teoría`/`Ejercicios`).
-2. **Práctica:** Cuadernillo PDF (3 escalones) + `03_hints_graduados.pdf` (Niveles 1–4, corte 15 min).
+2. **Práctica:** Guía PDF 5 bloques (Pre-Test, Teoría estructurada, Clave, Gatillos, 1A/1B/2–3) + Hints PDF (corte 15 min) + `Soluciones\` PDF.
 3. **Consolidación:** `04_error_log.md` -> `06_anki_staging.tsv` (`<= 10` notas/lote, FSRS-6 manual en `AcademicOps::<SIGLA>`) + `05_interleaved_set.pdf` limpio.
 4. **Evaluación:** Síntesis a libro cerrado -> Guía 80/20 PDF -> Simulacro cronometrado.
 

@@ -11,10 +11,10 @@ description: Generates calibrated STEM study materials across four mastery stage
    - Revisar `courses.<SIGLA>.perfil_profesor_done` en `state/semester_state.json`. Si es `false`, extraer primero el **Perfil del Profesor** (notación, convenciones de signo, rúbricas, distribución de puntajes, materiales permitidos).
    - **Regla de No-Suposición:** Parsear todos los sub-ítems (`a, b, c, ...`) del archivo fuente real antes de planificar o generar ejercicios; nunca asumir dominio de un tema por 1 ejercicio resuelto.
 2. **Estado Dual (`Teoría` vs `Ejercicios`):** Nunca fusionar el progreso teórico con el práctico.
-3. **Aislamiento de Pautas:** Todas las pautas, solucionarios completos y respuestas de simulacros viven exclusivamente en `vault_solutions/<SIGLA>/`. Nunca incluir soluciones completas dentro de sets limpios o pre-tests.
-4. **Prohibido generar resúmenes narrativos / clases extensas:** Nada de prosa explicativa extensa tipo apunte narrativo; solo axiomas, formularios con condiciones de borde, mapas de arquetipos/gatillos, *Faded Worked Examples*, sets limpios, guías 80/20 y simulacros.
+3. **Aislamiento de Pautas:** Las pautas generadas por el agente se compilan como PDF dentro de `<tramo>\Soluciones\` (o `00_General\Soluciones\`), separadas de los enunciados y sets limpios. Los solucionarios originales pesados del corpus permanecen en `vault_solutions/<SIGLA>/`. Nunca incluir soluciones completas dentro de sets limpios o pre-tests.
+4. **Repaso teórico estructurado (sin prosa narrativa extensa):** Prohibido escribir paredes de prosa pasiva tipo clase magistral; sí incluir repaso teórico amplio y modular por subtema (intuición, significado de símbolos, fórmulas con condiciones de borde, micro-ejemplos numéricos y página exacta del formulario/Handbook), además de clave del Pre-Test, tabla de gatillos, *Faded Worked Examples*, sets limpios, guías 80/20 y simulacros.
 5. **Solo lectura en `04_error_log.md`:** El agente puede crear la plantilla inicial vacía si no existe, pero tiene **PROHIBIDO escribir o editar causas raíz (`causa_raiz`)** en `courses/<SIGLA>/workspace/04_error_log.md`; ese diagnóstico pertenece exclusivamente al estudiante.
-6. **Compilación PDF obligatoria:** Toda salida destinada a lectura o estudio del usuario DEBE compilarse a PDF en `courses/<SIGLA>/output_pdf/` usando `python scripts\compile_pdf.py` y verificar **0 errores matemáticos/LaTeX**.
+6. **Compilación PDF obligatoria:** Toda salida destinada a lectura o estudio del usuario (incluyendo pautas) DEBE compilarse a PDF en `courses/<SIGLA>/estudio/` (por tramo, con `workspace/fuentes/` para `.md`) usando `python scripts\compile_pdf.py` y verificar **0 errores matemáticos/LaTeX**.
 7. **Planning Mode + Request Review:** Presentar el plan de artefactos a generar y las fuentes reales verificadas antes de redactar y compilar los PDFs.
 8. **PowerShell + `python`:** Usar Windows PowerShell 5.1 y `python` exclusivamente (no usar otros alias de intérprete, schedulers Unix ni utilidades POSIX).
 
@@ -39,27 +39,27 @@ python scripts\scan_changes.py
 ## Etapa 1–2 — Adquisición y Andamiaje (Cuadernillo + Hints)
 Presentar primero el plan de la unidad en Planning Mode para aprobación. Luego generar y compilar a PDF:
 
-1. **Cuadernillo de Unidad PDF** (`courses/<SIGLA>/output_pdf/<NN>_cuadernillo_<unidad>.pdf`):
-   - **Página 1:** Pre-test diagnóstico **sin respuestas**.
-   - **Páginas 2–3:** Axiomas fundamentales, Formulario con **condiciones de borde / hipótesis de validez**, y **Mapa de Arquetipos / Gatillos** (*"Si el enunciado dice X → aplicar ecuación/método Y → evitar trampa Z"*).
-   - **Páginas 4+:** *Faded Worked Examples* con progresión `BF-M` (Backward-Fading / Modelling) o `FF` (Forward-Fading):
-     - Nivel 1A: Ejemplo resuelto anotando *por qué* se elige cada hipótesis/ecuación.
-     - Nivel 1B: Ejercicio a medio resolver (*faded*) con pasos intermedios visibles.
-     - Nivel 2: Enunciado autónomo calibrado al nivel real del curso.
-2. **Hints Graduados en Archivo Separado** (`courses/<SIGLA>/output_pdf/03_hints_graduados_<unidad>.pdf`):
+1. **Guía de Estudio PDF en 5 Bloques** (`courses/<SIGLA>/estudio/<NN>_<tramo>/01_Guia_Estudio_<SIGLA>.pdf`):
+   - **Sección 1 (Página 1 aislada):** Pre-Test conceptual diagnóstico **sin respuestas** (indicando que la clave está en la Sección 3).
+   - **Sección 2:** **Repaso Teórico Estructurado** amplio y modular por subtema (qué es, significado de símbolos, condiciones de borde, micro-ejemplos numéricos, alertas de convención y mapa de páginas exactas del Handbook/formulario).
+   - **Sección 3 (página separada):** **Clave Rápida del Pre-Test** con respuestas razonadas a la Página 1.
+   - **Sección 4:** **Tabla de Gatillos / Arquetipos** (reconocimiento en 10 segundos: *"Si el enunciado dice X → aplicar ecuación/método Y → evitar trampa Z"*).
+   - **Sección 5:** *Faded Worked Examples* con progresión `1A` (resuelto anotando hipótesis) → `1B` (*faded* a medio resolver) → `2–3` (enunciados autónomos calibrados).
+2. **Hints Graduados en Archivo Separado** (`courses/<SIGLA>/estudio/<NN>_<tramo>/02_Hints_Graduados_<SIGLA>.pdf`):
    - Estructurado en **4 niveles progresivos** (Nivel 1: gatillo/concepto → Nivel 2: planteamiento → Nivel 3: paso crítico/chequeo intermedio → Nivel 4: dirección de cierre).
    - Regla explícita en portada: **corte duro de 15 minutos** de intento autónomo antes de abrir el siguiente nivel.
+3. **Pauta Aislada en PDF** (`courses/<SIGLA>/estudio/<NN>_<tramo>/Soluciones/03_Pauta_<SIGLA>.pdf`).
 
-Compilar ambos vía:
+Compilar vía:
 ```powershell
-python scripts\compile_pdf.py <ruta_fuente_md_o_html> courses\<SIGLA>\output_pdf\<archivo>.pdf
+python scripts\compile_pdf.py --input courses\<SIGLA>\workspace\fuentes\<carpeta>\<archivo>.md --output courses\<SIGLA>\estudio\<carpeta>\<archivo>.pdf
 ```
 
 ---
 
 ## Etapa 3 — Consolidación e Intercalación
 1. **Plantilla `04_error_log.md`:** Verificar si existe `courses/<SIGLA>/workspace/04_error_log.md`. Si **no** existe, crear la plantilla inicial vacía (campos: `id`, `curso`, `modulo`, `subtema`, `fuente`, `fase_maps`, `categoria_defecto`, `causa_raiz` *[completar solo por el estudiante]*, `candidato_anki`, `estado`). Si ya existe, **no modificar** entradas ni escribir `causa_raiz`.
-2. **Set Intercalado Limpio** (`courses/<SIGLA>/output_pdf/05_interleaved_set_<codigo>.pdf`):
+2. **Set Intercalado Limpio** (`courses/<SIGLA>/estudio/99_Integracion_y_Simulacros/05_interleaved_set_<codigo>.pdf`):
    - Mezclar problemas de múltiples subtemas/unidades en orden aleatorio.
    - **Sin** formularios adjuntos, **sin** encabezados ni etiquetas que revelen la unidad o el método de resolución.
    - Compilar con `python scripts\compile_pdf.py` verificando 0 errores matemáticos.
@@ -68,21 +68,21 @@ python scripts\compile_pdf.py <ruta_fuente_md_o_html> courses\<SIGLA>\output_pdf
 
 ## Etapa 4 — Transferencia y Cierre
 1. **Paquete WBS Síntesis a Libro Cerrado:** Definir en `state/wbs_backlog.json` / sesión un bloque acotado de **60–90 min máx.** de reconstrucción activa sin material.
-2. **Guía Final de Supervivencia 80/20 PDF** (`courses/<SIGLA>/output_pdf/06_guia_supervivencia_80_20.pdf`):
+2. **Guía Final de Supervivencia 80/20 PDF** (`courses/<SIGLA>/estudio/99_Integracion_y_Simulacros/06_guia_supervivencia_80_20.pdf`):
    - Tabla de reconocimiento rápido en **10 segundos**.
    - Top problemas tipo con pasos numerados y criterios de rescate de puntaje parcial.
    - Checklist final de signos, unidades, condiciones de borde y restricciones del examen.
-3. **Simulacro Cronometrado PDF** (`courses/<SIGLA>/output_pdf/07_simulacro_<codigo>.pdf`):
+3. **Simulacro Cronometrado PDF** (`courses/<SIGLA>/estudio/99_Integracion_y_Simulacros/07_simulacro_<codigo>.pdf`):
    - Calibrado en cantidad de preguntas, tiempo y estilo al Perfil del Profesor.
-   - Compilar pauta/solucionario en archivo separado dentro de `vault_solutions/<SIGLA>/` (nunca en `output_pdf/` junto al enunciado).
+   - Compilar pauta/solucionario en PDF separado dentro de `courses/<SIGLA>/estudio/99_Integracion_y_Simulacros/Soluciones/`.
 
 ---
 
 ## Cierre y Git Sync
-Verificar que todos los PDFs compilados tengan `0` errores matemáticos y que `vault_solutions/<SIGLA>/` permanezca aislado. Si `git_sync.push_on_closure` es `true` y existe remoto `origin`:
+Verificar que todos los PDFs compilados tengan `0` errores matemáticos y que las pautas estén aisladas en `Soluciones/`. Si `git_sync.push_on_closure` es `true` y existe remoto `origin`:
 ```powershell
 git status
-git add courses/<SIGLA>/output_pdf/ courses/<SIGLA>/workspace/ state/semester_state.json
+git add courses/<SIGLA>/estudio/ courses/<SIGLA>/workspace/ state/semester_state.json
 git commit -m "feat(study-artifacts): artefactos PDF <SIGLA> <unidad>"
 git push
 ```

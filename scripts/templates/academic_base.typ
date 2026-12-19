@@ -45,6 +45,7 @@
   )
   set par(leading: 0.65em, justify: false)
   set heading(numbering: none)
+  show heading: set block(sticky: true)
 
   show heading.where(level: 1): it => {
     v(8pt)

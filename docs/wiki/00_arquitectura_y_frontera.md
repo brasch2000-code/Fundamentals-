@@ -20,7 +20,7 @@ La fuente única de verdad (SSOT) reside localmente en `D:\Fundamentals` sobre W
 | `scripts\` | `compile_pdf.py`, `scan_changes.py` y plantillas Typst | Sí |
 | `.agents\` | `hooks.json`, `guard_mcp.py`, `skills\` | Sí |
 | `courses\<SIGLA>\` | Corpus, espacio de trabajo y PDFs compilados por curso | Parcial (`raw\` excluido) |
-| `vault_solutions\<SIGLA>\` | Pautas oficiales y solucionarios completos aislados | No (excluido por `.gitignore`) |
+| `vault_solutions\<SIGLA>\` | Pautas y solucionarios originales del corpus bruto | No (excluido por `.gitignore`) |
 
 ### Excepción Única de Repositorios Externos
 Los **laboratorios pesados de código o simulación** (por ejemplo, simuladores, proyectos de software con entornos aislados o datasets grandes) pueden residir en repositorios Git externos dedicados para evitar contaminar el monorepo académico. Todo repo externo debe quedar enlazado en `state\wbs_backlog.json` mediante su paquete WBS y un criterio binario de terminado (DoD) verificable por commit y ejecución limpia de tests.
@@ -36,10 +36,13 @@ courses\<SIGLA>\
 ├── raw\
 │   ├── actual\             # Fuente de verdad del semestre/profesor vigente
 │   └── otros_semestres\    # Respaldo histórico (solo referencia secundaria)
-├── workspace\              # Fuentes editables (.md, .typ, 04_error_log.md, 06_anki_staging.tsv)
-└── output_pdf\             # PDFs finales compilados vía Typst (única salida de estudio)
+├── workspace\              # Fuentes editables (fuentes\*.md, 04_error_log.md, 06_anki_staging.tsv)
+└── estudio\                # ÚNICA carpeta de estudio (100% PDF, organizada por tramo)
+    ├── 00_General\         # Plan Maestro, Plan_Semanal\, Perfil, Diagnóstico, Handbook, Soluciones\
+    ├── 01_<tramo>\         # Guía 5 bloques PDF, Hints PDF y Soluciones\*.pdf
+    └── 99_Integracion_y_Simulacros\
 
-vault_solutions\<SIGLA>\    # Pautas oficiales y desarrollos completos (aislamiento anti-spoiler)
+vault_solutions\<SIGLA>\    # Pautas y solucionarios originales pesados del corpus (excluidos de Git)
 ```
 
 **Regla de Fuente de Verdad del Curso:** `raw\actual\` dicta notación, convenciones de signo, alcance temático y formato de rúbrica. `raw\otros_semestres\` jamás sobrescribe las convenciones del profesor vigente.
@@ -93,4 +96,4 @@ La memoria de trabajo humana tiene capacidad limitada. La arquitectura divide el
 ### Etapa 4 · Consolidación de Examen
 1. **Síntesis a libro cerrado:** El estudiante reconstruye mapas de teoremas, condiciones de validez y formulario desde cero.
 2. **Guía de Supervivencia 80/20 (PDF):** Tabla de reconocimiento rápido (*Si el enunciado dice X → ecuación Y → trampa Z*), top problemas tipo y checklist de signos/unidades/rescate.
-3. **Simulacro cronometrado:** Ejecución en condiciones reales de tiempo, hoja de formulario permitida y autoevaluación contra pauta de `vault_solutions\<SIGLA>\`.
+3. **Simulacro cronometrado:** Ejecución en condiciones reales de tiempo, formulario permitido y autoevaluación contra pauta PDF en `estudio\99_Integracion_y_Simulacros\Soluciones\` (o corpus en `vault_solutions\<SIGLA>\`).

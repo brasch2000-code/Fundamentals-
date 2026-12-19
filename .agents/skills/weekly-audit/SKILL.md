@@ -77,11 +77,12 @@ Generar un **Artifact** (`RequestFeedback: true`) detallando:
 Una vez aprobado:
 1. Aplicar los cambios aprobados en Google Calendar **`Horario`** (`eventType: "DEFAULT"`, `availability: "AVAILABILITY_BUSY"` en Core/Buffer/Audit o `"AVAILABILITY_FREE"` `colorId: "8"` en `OPTIONAL_EXTRA`, y bloque YAML al pie de `description`) y Google Tasks (**`Mis tareas`** `~default` para todo lo ejecutable `7–14 d`).
 2. Persistir cambios en `state/semester_state.json`, `state/wbs_backlog.json` y agregar la entrada semanal en `weekly_audits` de `logs/system_telemetry.json`.
-3. Si se aprobó un ADR, registrarlo en `docs/wiki/01_registro_decisiones_adr.md`.
-4. Si `git_sync.push_on_closure` es `true` y existe remoto `origin`:
+3. Actualizar `courses/<SIGLA>/estudio/00_General/00_Plan_Maestro_<SIGLA>.pdf` (si cambió la hoja de ruta) y generar/compilar **`courses/<SIGLA>/estudio/00_General/Plan_Semanal/Plan_Semana_<NN>.pdf`** con bloques, archivos exactos, páginas del Handbook y checklists DoD de la semana entrante.
+4. Si se aprobó un ADR, registrarlo en `docs/wiki/01_registro_decisiones_adr.md`.
+5. Si `git_sync.push_on_closure` es `true` y existe remoto `origin`:
 ```powershell
 git status
-git add state/ logs/ docs/wiki/01_registro_decisiones_adr.md
+git add state/ logs/ docs/wiki/01_registro_decisiones_adr.md courses/
 git commit -m "chore(weekly-audit): auditoria semanal YYYY-MM-DD"
 git push
 ```
