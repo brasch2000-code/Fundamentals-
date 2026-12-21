@@ -1,4 +1,4 @@
-# 01 · Registro de Decisiones Arquitectónicas (ADR-001 a ADR-014)
+# 01 · Registro de Decisiones Arquitectónicas (ADR-001 a ADR-015)
 
 > **Propósito:** Documentar las decisiones fundacionales de `academic-ops`, su contexto empírico y las restricciones operativas que imponen sobre el repositorio y los agentes.
 
@@ -96,3 +96,12 @@
 - **Contexto:** Tras probar el primer cuadernillo de `EYP1113`, el estudiante validó la tabla de gatillos y la práctica graduada (`1A -> 1B -> 2–3`), pero detectó dos falencias críticas: (a) el Pre-Test de Página 1 quedaba sin responder dentro del propio documento, y (b) el repaso teórico era demasiado escueto para una guía de estudio real sobre materias cursadas años atrás.
 - **Decisión:** Estandarizar cada `01_Guia_Estudio_<SIGLA>.pdf` en **5 bloques fijos**: (1) Pre-Test Conceptual aislado en Página 1, (2) **Repaso Teórico Estructurado** amplio y modular (intuición, significado de símbolos, condiciones de borde, micro-ejemplos y páginas exactas del Handbook, **sin prosa narrativa pasiva**), (3) **Clave Rápida del Pre-Test** en página separada tras la teoría, (4) Tabla de Gatillos (10 s) y (5) Práctica Graduada (`1A -> 1B -> 2–3`) con `02_Hints_Graduados_<SIGLA>.pdf` y `Soluciones\03_Pauta_<SIGLA>.pdf` en la misma carpeta.
 - **Consecuencias:** Cierra el ciclo de calibración del Pre-Test dentro de la guía, repone bases teóricas operativas para ramos antiguos y mantiene intacta la práctica activa guiada.
+
+## ADR-015 · Régimen Intensivo de Verano (`27.5 h Core + 4.0 h Buffer`), Evaluaciones Semanales Progresivas y Sin Receso en Festivos
+- **Estado:** Aceptado (Excepción controlada ciclo `2026-2027-VERANO-FUNDAMENTALS`, 2026-12-20).
+- **Contexto:** Con 13 ramos (110 preguntas ECF), un único ciclo de verano antes del bloqueo estricto de vacaciones (`2027-02-05` → `2027-02-23`), y la necesidad de aumentar `n` en todos los ramos sin perder retención acumulada de los ya estudiados, el estudiante solicitó explícitamente: (a) operar a `27.5 h Core + 4.0 h Buffer` semanales durante este ciclo de dedicación exclusiva, (b) **no** aplicar descansos automáticos en Navidad (`24–25 dic`) ni Año Nuevo (`31 dic – 01 ene`) salvo instrucción contraria, y (c) fijar la escalera de **Evaluaciones Semanales Progresivas** (`30 → 45 → 60 → 80 → 110 → [Sem 7 MAT] → 110`) solo con `FE_Handbook` + `Casio FX-82`.
+- **Decisión:**
+  1. Registrar en `state\semester_state.json` el bloque `summer_intensive_override` (`enabled: true`, `core_hours_week: 27.5`, `buffer_hours_week: 4.0`, `holidays_blackout: false`), válido **únicamente** en `2026-2027-VERANO-FUNDAMENTALS` mientras `config_freeze_enabled: false`. Al iniciar cualquier semestre regular multi-ramo se revierte obligatoriamente a `rho <= 0.80` (`<= 26.0 h/sem`).
+  2. Mantener intactos la protección de sueño (`>= 7.5 h`), la prohibición de estudio nocturno (`>= 18:00` en días hábiles normales, salvo auditoría dominical `18:00–18:45`), los tramos internos `45/10` o `50/10` y el blackout estricto de vacaciones (`2027-02-05` → `2027-02-23`, `0 h`).
+  3. Persistir en `state\semester_state.json` la hoja de ruta `master_roadmap` y la escalera `progressive_evaluations` (`Eval. 1` 30p, `Eval. 2` 45p, `Eval. 3` 60p, `Eval. 4` 80p, `Sim #1` 110p, `Sim #2` 110p) como SSOT inmutable.
+- **Consecuencias:** Cubre el 100% del temario con dos simulacros completos antes de vacaciones y mide la curva real de retención acumulada semana a semana. Exige vigilar señales de fatiga en cada `/daily-replan` y `/weekly-audit` para activar ajuste o Modo Emergencia si caen el sueño o el PPC.

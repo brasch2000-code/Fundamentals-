@@ -26,7 +26,7 @@
       "Cumpleanos": "0c1e4c09367b2916eb76f3ccb711b6850a7dc36d142676113fd31d585408892a@group.calendar.google.com",
       "Festivos_Chile": "es.cl#holiday@group.v.calendar.google.com",
       "Planning_Efficiency": "40f476fec249a83ec47b3b35ec0d04317056fdb017cae45e978e5e2a79004f1b@group.calendar.google.com",
-      "Control_Automatico": "19d4973b23d858f8e7b0ff702e9517a6d49ddf078b682a76da88724084f62327@group.calendar.google.com",
+      "Control_Automatico": "19d4973b23d858f7b0ff702e9517a6d49ddf078b682a76da88724084f62327@group.calendar.google.com",
       "Maquinas_Electricas": "48f4b384c418ce0dd9a06c2884abb38d2acf8347a02d5bf715ab6ce6a69a788b@group.calendar.google.com",
       "evalpro": "95caacbb90645d39f2c4313a40e2b1b7a6701f7c00ffe3c9ac166a462a5b77c7@group.calendar.google.com"
     },
@@ -67,37 +67,59 @@
     "internal_cadence": "45/10 o 50/10",
     "avoid_night_study": true,
     "sleep_floor_hours": 7.5,
+    "summer_intensive_override": {
+      "enabled": true,
+      "adr": "ADR-015",
+      "cycle": "2026-2027-VERANO-FUNDAMENTALS",
+      "core_hours_week": 27.5,
+      "buffer_hours_week": 4.0,
+      "sunday_audit_hours": 0.75,
+      "holidays_blackout": false,
+      "note": "Excepcion aprobada por el estudiante solo para verano exclusivo ECF (sin descansos en Navidad 24-25 dic ni Ano Nuevo 31 dic-1 ene); semestre regular vuelve a rho <= 0.80 / <= 26 h/sem."
+    },
     "weekly_layers": {
       "core": {
         "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
-        "slots": ["10:00-11:30", "15:00-16:30"],
-        "hours_week": 15.0
+        "slots": ["09:00-10:30", "11:00-12:30", "14:30-16:00", "16:30-18:00"],
+        "hours_week": 27.5
       },
       "buffer": {
         "day": "Sat",
-        "slot": "10:00-11:30",
-        "hours_week": 1.5,
+        "slots": ["09:30-11:30", "15:00-17:00"],
+        "hours_week": 4.0,
         "sunday_audit": "18:00-18:45"
       },
       "optional_extra": {
         "window": "17:30-18:45",
         "duration_min": "60-75",
-        "daily_hard_cap_hours": 4.25
+        "daily_hard_cap_hours": 6.0
       },
       "min_acceptable_floor_hours_week": 15.0,
-      "rho_core_plus_buffer": 0.51
+      "rho_core_plus_buffer": 0.97
     },
     "initial_blocks": [
       {
-        "name": "Bloque Manana",
-        "start": "10:00",
-        "end": "11:30",
+        "name": "Bloque Manana 1",
+        "start": "09:00",
+        "end": "10:30",
         "mode": "DEEP_WORK"
       },
       {
-        "name": "Bloque Tarde",
-        "start": "15:00",
-        "end": "16:30",
+        "name": "Bloque Manana 2",
+        "start": "11:00",
+        "end": "12:30",
+        "mode": "DEEP_WORK"
+      },
+      {
+        "name": "Bloque Tarde 1",
+        "start": "14:30",
+        "end": "16:00",
+        "mode": "DEEP_WORK_OR_INSIGHT"
+      },
+      {
+        "name": "Bloque Tarde 2",
+        "start": "16:30",
+        "end": "18:00",
         "mode": "DEEP_WORK_OR_INSIGHT"
       }
     ],
@@ -120,7 +142,7 @@
       "google_tasklist_id": "2UmGLzH9WmNAOGYS",
       "anki_deck": "AcademicOps::FUNDAMENTALS",
       "perfil_profesor_done": true,
-      "study_strategy": "80_20_P0_FIRST",
+      "study_strategy": "80_20_P0_FIRST_PROGRESSIVE_EVALS",
       "study_folder": "estudio",
       "theory_exercises_flow": "PRETEST_STRUCTURED_THEORY_KEY_TRIGGERS_THEN_3_TIER_EXERCISES",
       "diagnostic_planned": "2026-12-17T10:00:00-03:00",
@@ -158,6 +180,139 @@
           "study_hours": 0,
           "reason": "Vacaciones bloqueadas",
           "google_event_id": "f35cdru8gnagn8f73hpoi3raoc"
+        }
+      ],
+      "master_roadmap": [
+        {
+          "week": 2,
+          "dates": "2026-12-21 a 2026-12-27",
+          "core_hours": 27.5,
+          "buffer_hours": 4.0,
+          "main_study": "EYP1113 desde 0 (8.5 h) + FIS1514 Dinamica (16.0 h)",
+          "progressive_eval": "Eval. 1 — 30 preg. (3.0 h, Vie 25): EYP/FIS1514 + sonda MAT1203/MAT1640/ETI188",
+          "status": "ACTIVE"
+        },
+        {
+          "week": 3,
+          "dates": "2026-12-28 a 2027-01-03",
+          "core_hours": 27.5,
+          "buffer_hours": 4.0,
+          "main_study": "QIM100E Quimica (16.0 h) + ICS1513 Economia P1 (7.0 h)",
+          "progressive_eval": "Eval. 2 — 45 preg. (4.5 h, 2 sesiones 25+20): retencion Sem 2 + QIM100E + sonda MAT1620/MAT1630/IIC1103",
+          "status": "PLANNED"
+        },
+        {
+          "week": 4,
+          "dates": "2027-01-04 a 2027-01-10",
+          "core_hours": 27.5,
+          "buffer_hours": 4.0,
+          "main_study": "ICS1513 Economia P2 (6.0 h) + FIS1533 Electro (15.5 h)",
+          "progressive_eval": "Eval. 3 — 60 preg. (6.0 h, 2 sesiones M1/M3 + M2): medio ECF real; recalibra mapa de calor de los 13 ramos",
+          "status": "PLANNED"
+        },
+        {
+          "week": 5,
+          "dates": "2027-01-11 a 2027-01-17",
+          "core_hours": 27.5,
+          "buffer_hours": 4.0,
+          "main_study": "FIS1523 Termodinamica (15.0 h, cierra 100% M2) + IIC1103 Prog. P1 (5.0 h)",
+          "progressive_eval": "Eval. 4 — 80 preg. (7.5 h, 2 sesiones estilo oficial): resistencia real con 100% M2 cubierto",
+          "status": "PLANNED"
+        },
+        {
+          "week": 6,
+          "dates": "2027-01-18 a 2027-01-24",
+          "core_hours": 27.5,
+          "buffer_hours": 4.0,
+          "main_study": "IIC1103 Prog./Excel P2 (8.0 h) + ETI188 Etica (8.5 h, cierra 100% M3 y 100% P0)",
+          "progressive_eval": "Simulacro Completo #1 — 110 preg. (11.0 h, 2 dias reales: Dia 1 M1 30 + M3 32; Dia 2 M2 48 + autopsia)",
+          "status": "PLANNED"
+        },
+        {
+          "week": 7,
+          "dates": "2027-01-25 a 2027-01-31",
+          "core_hours": 27.5,
+          "buffer_hours": 4.0,
+          "main_study": "Bloque Matematicas P1/P2 calibrado por Sim. #1: MAT1620 (6.5 h), MAT1630 (6.5 h), MAT1640 (5.0 h), MAT1203 (5.0 h), MAT1610 (2.0 h) + brechas Sim. #1 (2.5 h)",
+          "progressive_eval": "Sin evaluacion intermedia: cierre 100% del temario antes del Simulacro #2",
+          "status": "PLANNED"
+        },
+        {
+          "week": 8,
+          "dates": "2027-02-01 a 2027-02-04",
+          "core_hours": 22.0,
+          "buffer_hours": 0.0,
+          "main_study": "Mie 3 - Jue 4 feb: Cirugia fina fallos Sim. #2 + Guia 80/20 + repaso Handbook (11.0 h)",
+          "progressive_eval": "Lun 1 - Mar 2 feb: Simulacro Completo #2 — 110 preg. (11.0 h, 2 dias reales con 100% de los 13 ramos)",
+          "status": "PLANNED"
+        }
+      ],
+      "progressive_evaluations": [
+        {
+          "id": "EVAL-01",
+          "week": 2,
+          "date": "2026-12-25",
+          "questions": 30,
+          "duration_min": 120,
+          "review_min": 60,
+          "composition": {"EYP1113": 12, "FIS1514": 12, "MAT1203": 2, "MAT1640": 2, "ETI188": 2},
+          "status": "READY",
+          "score_pct": null
+        },
+        {
+          "id": "EVAL-02",
+          "week": 3,
+          "date": "2027-01-01",
+          "questions": 45,
+          "duration_min": 180,
+          "review_min": 90,
+          "composition_note": "2 sesiones (25+20): retencion Sem 2 + QIM100E + sonda MAT1620/MAT1630/IIC1103",
+          "status": "PLANNED",
+          "score_pct": null
+        },
+        {
+          "id": "EVAL-03",
+          "week": 4,
+          "date": "2027-01-08",
+          "questions": 60,
+          "duration_min": 240,
+          "review_min": 120,
+          "composition_note": "2 sesiones (M1/M3 + M2): medio ECF real, recalibra los 13 ramos",
+          "status": "PLANNED",
+          "score_pct": null
+        },
+        {
+          "id": "EVAL-04",
+          "week": 5,
+          "date": "2027-01-15",
+          "questions": 80,
+          "duration_min": 315,
+          "review_min": 135,
+          "composition_note": "2 sesiones estilo oficial: resistencia real con 100% M2 cubierto",
+          "status": "PLANNED",
+          "score_pct": null
+        },
+        {
+          "id": "SIM-01",
+          "week": 6,
+          "date": "2027-01-22",
+          "questions": 110,
+          "duration_min": 475,
+          "review_min": 185,
+          "composition_note": "2 dias reales: Dia 1 M1 (30) + M3 (32); Dia 2 M2 (48) + autopsia",
+          "status": "PLANNED",
+          "score_pct": null
+        },
+        {
+          "id": "SIM-02",
+          "week": 8,
+          "date": "2027-02-01",
+          "questions": 110,
+          "duration_min": 475,
+          "review_min": 185,
+          "composition_note": "2 dias reales (Lun 1 - Mar 2 feb) con 100% de los 13 ramos estudiados",
+          "status": "PLANNED",
+          "score_pct": null
         }
       ],
       "no_penalty_wrong_answer": true,
@@ -206,48 +361,12 @@
           "teoria_pct": 0,
           "ejercicios_pct": 0,
           "subjects": [
-            {
-              "code": "EYP1113",
-              "name": "Probabilidades y Estadistica",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "MAT1620",
-              "name": "Calculo II",
-              "questions": 4,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "MAT1630",
-              "name": "Calculo III",
-              "questions": 4,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "MAT1640",
-              "name": "Ecuaciones Diferenciales",
-              "questions": 4,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "MAT1203",
-              "name": "Algebra Lineal",
-              "questions": 4,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "MAT1610",
-              "name": "Calculo I",
-              "questions": 2,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            }
+            {"code": "EYP1113", "name": "Probabilidades y Estadistica", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "MAT1620", "name": "Calculo II", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "MAT1630", "name": "Calculo III", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "MAT1640", "name": "Ecuaciones Diferenciales", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "MAT1203", "name": "Algebra Lineal", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "MAT1610", "name": "Calculo I", "questions": 2, "teoria_pct": 0, "ejercicios_pct": 0}
           ]
         },
         "M2": {
@@ -256,34 +375,10 @@
           "teoria_pct": 0,
           "ejercicios_pct": 0,
           "subjects": [
-            {
-              "code": "FIS1514",
-              "name": "Dinamica",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "FIS1533",
-              "name": "Electricidad y Magnetismo",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "QIM100E",
-              "name": "Quimica para Ingenieria",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "FIS1523",
-              "name": "Termodinamica",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            }
+            {"code": "FIS1514", "name": "Dinamica", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "FIS1533", "name": "Electricidad y Magnetismo", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "QIM100E", "name": "Quimica para Ingenieria", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "FIS1523", "name": "Termodinamica", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0}
           ]
         },
         "M3": {
@@ -292,27 +387,9 @@
           "teoria_pct": 0,
           "ejercicios_pct": 0,
           "subjects": [
-            {
-              "code": "ICS1513",
-              "name": "Introduccion a la Economia",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "IIC1103",
-              "name": "Programacion y Hojas de Calculo",
-              "questions": 12,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            },
-            {
-              "code": "ETI188",
-              "name": "Etica para Ingenieria",
-              "questions": 8,
-              "teoria_pct": 0,
-              "ejercicios_pct": 0
-            }
+            {"code": "ICS1513", "name": "Introduccion a la Economia", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "IIC1103", "name": "Programacion y Hojas de Calculo", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "ETI188", "name": "Etica para Ingenieria", "questions": 8, "teoria_pct": 0, "ejercicios_pct": 0}
           ]
         }
       }

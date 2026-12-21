@@ -29,7 +29,43 @@
       "notes": "Sin estudio ejecutado el Dia 2; pendiente trasladado por el estudiante al fin de semana (Sab 19 / Dom 20) y reestructuracion formal en Weekly Audit Dom 20 dic 18:00."
     }
   ],
-  "weekly_audits": [],
+  "weekly_audits": [
+    {
+      "week": 1,
+      "date": "2026-12-20",
+      "window": "2026-12-17 a 2026-12-20",
+      "ppc_core_pct": 25.0,
+      "ppc_detail": "1/4 bloques Core completados (solo FUND-S1.1 Diagnostico Inicial). EYP1113 reiniciado limpiamente a 0%.",
+      "rfv_counts": {
+        "FRICCION_ARTEFACTO_Y_CARPETAS": 1,
+        "TIEMPO_INSUFICIENTE_Y_FATIGA": 3
+      },
+      "calendar_churn_pct": 75.0,
+      "fever_chart": {
+        "FUND-M1": "YELLOW (1.5/4.0 h buffer = 37.5%, avance 0%)",
+        "FUND-M2": "GREEN (0.0/4.0 h buffer = 0%)",
+        "FUND-M3": "GREEN (0.0/4.0 h buffer = 0%)"
+      },
+      "util_vs_friccion": {
+        "diagnostico_inicial": "1 UTIL / 0 FRICCION",
+        "cuadernillo_unidad_v1": "0 UTIL / 1 FRICCION (sustituido por guia 5 bloques v2)"
+      },
+      "scan_changes": {
+        "total_scanned": 231,
+        "new": [
+          "vault_solutions/FUNDAMENTALS/00b_pauta_diagnostico_inicial.md",
+          "vault_solutions/FUNDAMENTALS/01_pauta_EYP1113.md"
+        ],
+        "modified": 0,
+        "deleted": 0,
+        "duplicates": 0
+      },
+      "baseline_autonomous_mastery_pct": 35.0,
+      "adr_created": "ADR-015",
+      "orphan_tasks_cleaned": 9,
+      "notes": "Estudiante reporto cansancio y poco tiempo con intento parcial de EYP1113 descartado. Se adopta regimen intensivo de verano 27.5 h Core + 4.0 h Buffer sin descansos en Navidad/Ano Nuevo y escalera de Evaluaciones Semanales Progresivas (30->45->60->80->110->110)."
+    }
+  ],
   "artifact_utility_summary": {
     "diagnostico_inicial": {
       "UTIL": 1,
