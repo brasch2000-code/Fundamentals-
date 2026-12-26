@@ -1,7 +1,7 @@
 # Guía de Estudio — Unidad 1: EYP1113 Probabilidades y Estadística (12 preg. ECF)
 
-**Bloques asignados:** `FUND-S1.2` (Pre-Test + Repaso Teórico + `P1–P3`) y `FUND-S1.3` (`P4–P6` autónomos).  
-**Material obligatorio:** `00_General\FE_Handbook_10-1_Version_ECF.pdf` (`pp. 63–84`) + calculadora `Casio FX-82TL/FX-82MS`. **Prohibido** buscar fórmulas en internet.
+**Bloques asignados:** `FUND-S1.2` (Pre-Test + Repaso Teórico + `P1–P3`) y `FUND-S1.3` (`P4–P11` autónomos).  
+**Material obligatorio:** `00_General\FE_Handbook_10-1_Version_ECF.pdf` (`pp. impresas 63–84` / `pp. PDF 39–60`) + calculadora `Casio FX-82TL/FX-82MS`. **Prohibido** buscar fórmulas en internet.
 
 ---
 
@@ -10,17 +10,21 @@
 Responde por escrito **antes** de leer el repaso teórico o abrir el FE Handbook. Es calentamiento diagnóstico, no nota: **las respuestas razonadas están en la Sección 3** al terminar la teoría.
 
 1. Si la llegada de clientes sigue un proceso de Poisson con tasa media $\lambda = 6\ \text{clientes/hora}$, ¿qué distribución sigue el tiempo de espera $T$ hasta el próximo cliente y qué parámetro $\beta$ usa el **FE Handbook 10.1**?
-2. Dada una densidad conjunta $f_{X,Y}(x, y)$, escribe cómo se obtiene la densidad marginal $f_X(x)$ y la densidad condicional $f_{Y \mid X=x}(y)$.
+2. Dada una densidad conjunta $f_{X,Y}(x, y)$, escribe cómo se obtiene la densidad marginal $f_{X}\,(x)$ y la densidad condicional $f_{Y \mid X=x}\,(y)$.
 3. En un intervalo de confianza para la media poblacional $\mu$ con muestra pequeña ($n = 16$), ¿qué único dato decide si usas tabla Normal estándar ($Z$) o tabla $t$ de Student ($t_{n-1}$)?
 4. En regresión lineal $y = a + b x$ por mínimos cuadrados, ¿qué signo tiene la pendiente $b$ respecto a $S_{x y}$, y por qué punto siempre pasa la línea ajustada?
 5. Si un test médico tiene $95\%$ de sensibilidad y una enfermedad afecta solo al $4\%$ de la población, ¿por qué $P(\text{Enfermo} \mid +)$ suele ser mucho menor que $95\%$?
+6. En un proceso de Poisson con tasa $\lambda = 20\ \text{autos/hora}$, ¿qué distribución sigue el tiempo $T$ transcurrido hasta completar $10$ llegadas, y cuál es la diferencia entre los parámetros del **FE Handbook (`p. 84`)** y del apunte UC (`Libro_Apunte_EYP1113`)?
+7. ¿Qué diferencia a la **Binomial Negativa** de la **Binomial** y la **Geométrica**, y cómo se transforma una variable $P \sim \text{Log-Normal}(\lambda, \zeta)$ para calcular probabilidades con la tabla Normal estándar (`p. 76`)?
 
-**Espacio breve para tus notas de respuesta (1–5):**
+**Espacio breve para tus notas de respuesta (1–7):**
 - 1) `____________________________________________________________________________`
 - 2) `____________________________________________________________________________`
 - 3) `____________________________________________________________________________`
 - 4) `____________________________________________________________________________`
 - 5) `____________________________________________________________________________`
+- 6) `____________________________________________________________________________`
+- 7) `____________________________________________________________________________`
 
 <!-- pagebreak -->
 
@@ -68,35 +72,96 @@ Responde por escrito **antes** de leer el repaso teórico o abrir el FE Handbook
   - Si $X$ e $Y$ son **independientes**: $\text{Var}(a X + b Y + c) = a^2\sigma_X^2 + b^2\sigma_Y^2$.
   - **Trampa clásica:** al **restar** variables independientes, las varianzas **se SUMAN**: $\text{Var}(X - Y) = (-1)^2\sigma_Y^2 + \sigma_X^2 = \sigma_X^2 + \sigma_Y^2$.
 
-### 2.4 Distribuciones Clave y Teorema Central del Límite (`pp. 66–67, 76, 80–81, 84`)
+### 2.4 Distribuciones de Probabilidad y Teorema Central del Límite (`pp. imp. 66–68, 76–81, 84` / `PDF 42–44, 52–57, 60`)
 
-- **Binomial $X \sim \text{Bin}(n, p)$ (`pp. 66, 80–81, 84`):** número de éxitos en $n$ ensayos independientes con probabilidad fija $p$.
-  $$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \qquad \mu = n p, \qquad \sigma^2 = n p (1 - p)$$
-- **Poisson $X \sim \text{Poisson}(\lambda t)$ (`p. 84`):** número de eventos que ocurren en un intervalo de tamaño $t$ a tasa constante $\lambda$:
-  $$P(X = k) = \frac{(\lambda t)^k e^{-\lambda t}}{k!}, \qquad \mu = \sigma^2 = \lambda t$$
+#### 2.4.1 Distribuciones Discretas (`pp. 66, 80–81, 84`)
+
+| Modelo | Qué modela | PMF $p(x)$ | Media $E[X]$ | Varianza $\text{Var}(X)$ | Handbook |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **Bernoulli($p$)** | $1$ ensayo éxito/fracaso | $p^{x} \cdot (1-p)^{1-x}$, $x \in \{0,1\}$ | $p$ | $p(1-p)$ | impl. `p. 66` |
+| **Binomial($n, p$)** | $x$ éxitos en $n$ indep. | $\binom{n}{x}$ $p^x (1-p)^{n-x}$ | $n p$ | $n p(1-p)$ | `pp. 66, 80–81, 84` |
+| **Geométrica($p$)** | Hasta **1er éxito** ($x \ge 1$) | $p (1-p)^{x-1}$ | $\frac{1}{p}$ | $\frac{1-p}{p^2}$ | `p. 84` |
+| **Bin. Neg.($r, p$)** | Hasta **$r$-ésimo éxito** | $\binom{y+r-1}{r-1}$ $p^r (1-p)^y$ *(ver alerta)* | $\frac{r}{p}$ *(tot.)* · $\frac{r(1-p)}{p}$ *(frac.)* | $\frac{r(1-p)}{p^2}$ | `p. 84` |
+| **Hipergeom.($n, r, N$)** | $n$ **sin reemplazo** ($N$) | $\frac{\binom{r}{x}\binom{N-r}{n-x}}{\binom{N}{n}}$ | $\frac{n r}{N}$ | $\frac{r(N-r)n(N-n)}{N^2(N-1)}$ | `p. 84` |
+| **Poisson($\lambda t$)** | Conteo en $t$ a tasa $\lambda$ | $\frac{(\lambda t)^k e^{-\lambda t}}{k!}$ | $\lambda t$ | $\lambda t$ | `p. 84` |
+| **Multinomial** | Binomial, $k > 2$ categ. | $\frac{n!}{x_1!\cdots x_k!} p_1^{x_1}\cdots p_k^{x_k}$ | $n p_i$ | $n p_{i} \cdot (1-p_i)$ | `p. 84` |
+
+- **Uso rápido de la Tabla Binomial Acumulada (`pp. 80–81` / `PDF 56–57`):** entrega $P(X \le x)$ para $n \in \{1,\dots,10,15,20\}$ y $p \in \{0,1;\dots;0,95;0,99\}$. Para leer probabilidades de cola derecha (ej. "asisten $\ge 18$ de $20$" cuando cada uno falta con $p = 0,10$), **redefine éxito = faltar**: $P(\text{asisten} \ge 18) = P(\text{faltan} \le 2)$, lectura directa en `p. 81` (`n=20, p=0,1, x=2`).
+- **Geométrica — período de retorno y falta de memoria discreta:** si un evento tiene prob. $p$ por ensayo/año, su período de retorno medio es $E[X] = 1/p$. Cumple falta de memoria: $P(X > s + t \mid X > t) = P(X > s) = (1-p)^s$.
+- **Hipergeométrica vs. Binomial:** en muestreo **sin reemplazo** desde población finita $N$, si la fracción muestreada cumple $n/N \le 0,05$, se puede aproximar por $\text{Bin}(n,\; p = r/N)$.
+
+<!-- keep-start -->
+> **ALERTA ROJA DE CONVENCIÓN — Binomial Negativa / Pascal (`FE Handbook p. 84`):** La tabla oficial mezcla dos definiciones:
+> - La columna *Equation* escribe $f(y; r, p) = \binom{y+r-1}{r-1} p^r (1-p)^y$ para **$y =$ fracasos previos** ($y = 0, 1, 2, \dots$), cuya media real es $E[Y] = \frac{r(1-p)}{p}$.
+> - La columna *Mean* imprime $\frac{r}{p}$, que corresponde a **$X = Y + r =$ ensayos totales** hasta el $r$-ésimo éxito (notación de `Libro_Apunte_EYP1113`: $P(X = x) = \binom{x-1}{r-1} p^r (1-p)^{x-r}$, $x = r, r+1, \dots$).
+> - La varianza $\frac{r(1-p)}{p^2}$ es **idéntica** en ambas.
+> - *Micro-ejemplo:* si $r = 3$ y $p = 0,25$, esperarás en promedio $E[X] = \frac{3}{\text{0,25}} = 12$ **ensayos totales**, de los cuales $E[Y] = 12 - 3 = 9$ son **fracasos previos**.
+<!-- keep-end -->
+
+#### 2.4.2 Distribuciones Continuas (`pp. 67–68, 76, 84`)
+
+- **Uniforme Continua $X \sim U(a, b)$ (`p. 84`):** equiprobable en $[a, b]$.
+  $$f(x) = \frac{1}{b - a}, \qquad F(x) = \frac{x - a}{b - a}, \qquad \mu = \frac{a + b}{2}, \qquad \sigma^2 = \frac{(b - a)^2}{12}$$
 - **Exponencial — tiempo entre eventos Poisson (`p. 84`):**
 
 > **ALERTA ROJA DE CONVENCIÓN (`p. 84`):** En el FE Handbook, la Exponencial usa su **media** $\beta = 1/\lambda$ (tiempo promedio por evento), **NO** la tasa $\lambda$ (eventos por unidad de tiempo):
 > $$f(t) = \frac{1}{\beta} e^{-t/\beta} = \lambda e^{-\lambda t}, \qquad F(t) = P(T \le t) = 1 - e^{-t/\beta} = 1 - e^{-\lambda t} \quad (t \ge 0)$$
 > - **Conversión segura de unidades:** asegura que el producto $\lambda t$ (o $t/\beta$) sea **adimensional**. Ej.: $8,2\text{ eventos/día}$ durante $30\text{ min}$ $\to t = \frac{30}{1440}\text{ día} = \frac{1}{48}\text{ día} \implies \lambda t = \frac{\text{8,2}}{48}$.
 > - **Falta de memoria:** $P(T > s + t \mid T > s) = P(T > t)$ (haber esperado $s$ minutos no cambia la distribución del tiempo restante).
+> - **Distribuciones trasladadas ($Y = X + c$):** desplazar el soporte en una constante $c$ suma $c$ a la media ($E[Y] = E[X] + c$), pero **NO altera la varianza** ($\text{Var}(Y) = \text{Var}(X)$). Ej.: $f(x) = 2 e^{-2(x-1)}$ para $x > 1$ es una $\text{Exp}(\lambda = 2)$ trasladada en $1 \implies \mu = 1 + \frac{1}{2} = 1,5$ y $\sigma^2 = \frac{1}{2^2} = \frac{1}{4}$.
 
-- **Normal estándar y lectura de la tabla (`p. 76`):**
+- **Gamma / Erlang $T \sim \text{Gamma}(\alpha, \beta)$ (`pp. 68, 84`):** tiempo total hasta el **$\alpha$-ésimo evento Poisson** (suma de $\alpha$ exponenciales independientes e idénticas con escala $\beta = 1/\lambda$).
+  $$f(x) = \frac{x^{\alpha - 1} e^{-x/\beta}}{\beta^\alpha \Gamma(\alpha)} \quad (x > 0), \qquad \mu = \alpha \beta, \qquad \sigma^2 = \alpha \beta^2$$
+
+> **ALERTA ROJA DE CONVENCIÓN — Gamma (`FE Handbook p. 84` vs. UC):**
+> - **FE Handbook (`p. 84`):** forma $\alpha$ y **escala** $\beta = 1/\lambda \implies \mu = \alpha \beta,\; \sigma^2 = \alpha \beta^2$.
+> - **Apunte UC (`Libro_Apunte_EYP1113`):** forma $k$ y **tasa** $\nu = \lambda \implies \mu = k/\nu,\; \sigma^2 = k/\nu^2$.
+> - **Propiedades de $\Gamma(\alpha)$ (`p. 68`):** $\Gamma(n) = (n-1)!$ para $n \in \mathbb{N}$, $\Gamma(\alpha + 1) = \alpha\,\Gamma(\alpha)$, y $\Gamma(1/2) = \sqrt{\pi}$.
+> - **Dualidad Poisson–Gamma (truco Casio presencial para $\alpha = k$ entero):** que el $k$-ésimo evento ocurra *después* de $t$ equivale a que ocurran *a lo más* $k - 1$ eventos en $[0, t]$:
+>   $$P(T_k > t) = P(X_t \le k - 1) = \sum_{x=0}^{k-1} \frac{(\lambda t)^x e^{-\lambda t}}{x!}, \qquad P(T_k \le t) = 1 - P(X_t \le k - 1)$$
+
+- **Normal $X \sim N(\mu, \sigma^2)$ y Teorema Central del Límite (`pp. 67, 76, 84`):**
   - Estandarización: $Z = \frac{X - \mu}{\sigma} \sim N(0, 1)$.
-  - La tabla `Unit Normal Distribution` (`p. 76`) tiene 5 columnas clave: **`x`** (tu valor $z \ge 0$), **`f(x)`** (altura de la campana, casi no se usa), **`F(x)`** (área acumulada desde $-\infty$ hasta $z$, siempre $\ge 0,5$), **`R(x)`** (cola derecha $P(Z > z) = 1 - F(z)$), y **`2R(x)`** (suma de ambas colas $P(|Z| > z) = \alpha$).
+  - La tabla `Unit Normal Distribution` (`p. 76`) tiene 5 columnas clave: **`x`** (valor $z \ge 0$), **`f(x)`** (altura de la campana), **`F(x)`** (área desde $-\infty$ hasta $z$, siempre $\ge 0,5$), **`R(x)`** (cola derecha $P(Z > z) = 1 - F(z)$), y **`2R(x)`** (ambas colas $P(|Z| > z) = \alpha$).
   - *Micro-ejemplo:* para $90\%$ de confianza ($\alpha = 0,10$), busca **`2R(x) = 0,10`** (o `R(x) = 0,05`) $\implies x = z_{0,05} = 1,645$.
-- **Teorema Central del Límite (TCL, `p. 67`):** para muestras grandes ($n \ge 30$, o cualquier $n$ si la población ya es Normal), la media muestral se distribuye aproximadamente:
-  $$\bar{X} \sim N\left(\mu,\; \frac{\sigma^2}{n}\right) \implies Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}$$
-  *No olvidar:* en el denominador va $\sigma / \sqrt{n}$ (**error estándar**), nunca $\sigma$ solo.
+  - **Combinaciones lineales de Normales independientes:** siguen siendo exactamente Normales: $a X + b Y \sim N(a \mu_X + b \mu_Y,\; a^2 \sigma_X^2 + b^2 \sigma_Y^2)$.
+  - **Teorema Central del Límite (TCL, `p. 67`):** para muestras grandes ($n \ge 30$, o cualquier $n$ si la población ya es Normal), la media muestral cumple:
+    $$\bar{X} \sim N\left(\mu,\; \frac{\sigma^2}{n}\right) \implies Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}$$
+    *No olvidar:* en el denominador va $\sigma / \sqrt{n}$ (**error estándar**), nunca $\sigma$ solo.
+
+> **DISTRIBUCIÓN FALTANTE EN EL HANDBOOK — Log-Normal($\lambda, \zeta$) (¡Sí cae en ECF `2025-2 P11`!):**  
+> No aparece en `FE Handbook p. 84`. Definición: $X \sim \text{Log-Normal}(\lambda, \zeta) \iff \ln(X) \sim N(\lambda, \zeta^2)$.
+> $$P(X \le x) = \Phi\left(\frac{\ln(x) - \lambda}{\zeta}\right), \qquad \text{Mediana} = e^{\lambda}, \qquad E[X] = e^{\lambda + \zeta^2/2}$$
+> *Cuidado con el enunciado:* en algunas guías UC escriben $\text{Normal}(\lambda, \zeta)$ indicando desviación estándar $\zeta$ (no varianza $\zeta^2$). Verifica siempre qué parámetro entrega el problema.
+
+- **Triangular($a, b, m$) (`p. 84`):** soporte $[a, b]$ con moda (vértice pico) en $m$. Atajo instantáneo sin integrar por tramos (útil en ítems como `2025-2 P10`):
+  $$\mu = \frac{a + b + m}{3}, \qquad \sigma^2 = \frac{a^2 + b^2 + m^2 - a b - a m - b m}{18}$$
+- **Weibull($\alpha, \beta$) (`p. 84`):** tiempos de falla con tasa variable. *Alerta de convención:* el FE Handbook usa $f(x) = \frac{\alpha}{\beta} x^{\alpha-1} e^{-x^\alpha/\beta}$ ($F(x) = 1 - e^{-x^\alpha/\beta}$), mientras el apunte UC usa forma $\beta$ y escala $\eta$: $f(x) = \frac{\beta}{\eta}\left(\frac{x}{\eta}\right)^{\beta-1} e^{-(x/\eta)^\beta}$. Si la forma vale $1$, se reduce a una Exponencial.
+- **Beta (soporte $(0, 1)$, no está en `p. 84`):** modela proporciones/porcentajes acotados en $(0, 1)$; caso particular clásico `EYP1113`: $f(x) = \alpha x^{\alpha-1}$ ($\alpha > 0$, $\text{Beta}(\alpha, 1)$), con $\mu = \frac{\alpha}{\alpha+1}$.
+
+#### 2.4.3 Distribuciones Muestrales y Mapa de Conexiones (`pp. imp. 68, 77–79` / `PDF 44, 53–55`)
+
+- **Chi-cuadrado $\chi^2(\nu)$ (`pp. 68, 79`):** suma de $\nu$ Normales estándar independientes al cuadrado ($\sum_{i=1}^\nu Z_i^2$). Es el caso particular $\text{Gamma}(\alpha = \nu/2,\; \beta = 2)$, con $\mu = \nu$ y $\sigma^2 = 2 \nu$.
+  - **Uso estrella en ECF — Test de Bondad de Ajuste $\chi^2$ (`p. 79`):**
+    $$\chi^2_{\text{obs}} = \sum_{i=1}^k \frac{(O_i - E_i)^2}{E_i}, \qquad \nu = k - 1 - p$$
+    donde $k$ es el número de categorías/intervalos y $p$ es la cantidad de parámetros estimados desde la muestra (ej. $p = 1$ si estimaste $\lambda$ de una Poisson o Exponencial). Se **rechaza** $H_0$ al nivel $\alpha$ si $\chi^2_{\text{obs}} > \chi^2_{\alpha, \nu}$ (`p. 79`).
+- **$t$-Student($\nu$) (`pp. 68, 77`):** se usa para $\mu$ con $\sigma$ desconocida y muestra pequeña ($\nu = n - 1$).
+- **$F$-Fisher($\nu_1, \nu_2$) (`p. 78`):** cociente de dos $\chi^2$ normalizadas; sirve para comparar varianzas ($\sigma_1^2 / \sigma_2^2$) o en tablas ANOVA.
+
+**Mapa rápido de conexiones entre familias:**
+- **Discretas de éxito/fracaso:** $\text{Bernoulli}(p)$ (suma de $n$) $\to$ $\text{Binomial}(n, p)$ $\leftarrow$ $\text{Hipergeométrica}(n, r, N)$ (si $n/N \le 0,05$).
+- **Discretas de espera:** $\text{Bernoulli}(p)$ (hasta 1er éxito) $\to$ $\text{Geométrica}(p)$ (suma de $r$) $\to$ $\text{Binomial Negativa}(r, p)$.
+- **Proceso de Poisson:** conteo $\text{Poisson}(\lambda t)$ $\leftrightarrow$ espera de $1$ evento $\text{Exp}(\beta = 1/\lambda)$ (suma de $k$) $\to$ $\text{Gamma}(k, \beta = 1/\lambda)$ $\to$ $\chi^2(\nu)$ (si $\alpha = \nu/2,\; \beta = 2$).
+- **Transformaciones:** $Y \sim N(\lambda, \zeta^2) \implies e^Y \sim \text{Log-Normal}(\lambda, \zeta)$; traslación $X + c$ corre la media en $+c$ y **mantiene $\text{Var}(X)$**.
 
 ### 2.5 Distribuciones Conjuntas, Marginales y Condicionales (`p. 65`)
 
 - **Marginal** (eliminar la otra variable integrando en **todo su soporte**):
-  $$f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,d y, \qquad f_Y(y) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,d x$$
+  $$f_{X}\,(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,d y, \qquad f_{Y}\,(y) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,d x$$
 - **Condicional** (fijar el valor de $X = x$ y renormalizar dividiendo por la marginal):
-  $$f_{Y \mid X=x}(y) = \frac{f_{X,Y}(x, y)}{f_X(x)}$$
-  *Chequeo rápido:* una densidad condicional válida siempre cumple $\int f_{Y \mid X=x}(y)\,d y = 1$ sobre el soporte de $y$.
-- **Independencia:** $X$ e $Y$ son independientes si $f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ (y el soporte es rectangular). Si son independientes, $\text{Cov}(X, Y) = 0$ (ojo: el recíproco no siempre vale).
+  $$f_{Y \mid X=x}\,(y) = \frac{f_{X,Y}(x, y)}{f_{X}\,(x)}$$
+  *Chequeo rápido:* una densidad condicional válida siempre cumple $\int f_{Y \mid X=x}\,(y)\,d y = 1$ sobre el soporte de $y$.
+- **Independencia:** $X$ e $Y$ son independientes si $f_{X,Y}(x, y) = f_{X}\,(x)\,f_{Y}\,(y)$ (y el soporte es rectangular). Si son independientes, $\text{Cov}(X, Y) = 0$ (ojo: el recíproco no siempre vale).
 
 ### 2.6 Intervalos de Confianza para la Media $\mu$: $Z$ vs. $t$ (`pp. 74–77`)
 
@@ -126,16 +191,17 @@ $$S_{x x} = \sum x_i^2 - \frac{(\sum x_i)^2}{n} \qquad S_{x y} = \sum x_i y_i - 
 <!-- keep-start -->
 ### Mapa Rápido de Páginas (`FE_Handbook_10-1_Version_ECF.pdf`)
 
-| Bloque Temático | Páginas | Qué buscar en el examen |
+| Bloque Temático | Pág. impresa (Pág. PDF) | Qué buscar en el examen |
 | :--- | :---: | :--- |
-| Media, Varianza, Mediana, Moda | `p. 63` | $\bar{X}$, $s^2$ (divisor $n-1$) vs. $\sigma^2$ ($N$). |
-| Conteo y Probabilidad Total | `p. 64` | $P(n,r)$, $C(n,r)$, $P(A \cup B)$, $P(A \mid B)$. |
-| Teorema de Bayes, PDF y CDF | `p. 65` | $P(B_j \mid A)$, $\int f(x)\,d x = 1$, marginal y condicional. |
-| Esperanza, Comb. Lineales, Binomial, TCL | `pp. 66–67` | $E[X]$, $\text{Var}(a X + b Y)$, $Z = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$. |
-| Regresión Lineal y Correlación | `pp. 69–70` | $S_{x x}, S_{x y}, S_{y y}$, $\hat{b}_1, \hat{b}_0$, $r$ y $R^2$. |
-| Intervalos de Confianza | `pp. 74–75` | Caso $\sigma$ conocida ($Z$) vs. $\sigma$ desconocida ($t_{n-1}$). |
-| Tablas Estadísticas | `pp. 76–81` | Normal (`p. 76`), $t$ (`p. 77`), $F$ (`p. 78`), $\chi^2$ (`p. 79`), Binomial (`pp. 80–81`). |
-| Resumen de Distribuciones | `p. 84` | Uniforme, Binomial, Geométrica, Poisson, Exponencial ($\beta = 1/\lambda$), Normal. |
+| Media, Varianza, Mediana, Moda | `p. 63 (PDF 39)` | $\bar{X}$, $s^2$ (divisor $n-1$) vs. $\sigma^2$ ($N$). |
+| Conteo y Probabilidad Total | `p. 64 (PDF 40)` | $P(n,r)$, $C(n,r)$, $P(A \cup B)$, $P(A \mid B)$. |
+| Teorema de Bayes, PDF y CDF | `p. 65 (PDF 41)` | $P(B_j \mid A)$, $\int f(x)\,d x = 1$, marginal y condicional. |
+| Esperanza, Comb. Lineales, Binomial, TCL | `pp. 66–67 (PDF 42–43)` | $E[X]$, $\text{Var}(a X + b Y)$, $Z = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$. |
+| $t$, $\chi^2$ y Función Gamma $\Gamma(n)$ | `p. 68 (PDF 44)` | Densidades $t$ y $\chi^2$, $\Gamma(n) = (n-1)!$. |
+| Regresión Lineal y Correlación | `pp. 69–70 (PDF 45–46)` | $S_{x x}, S_{x y}, S_{y y}$, $\hat{b}_1, \hat{b}_0$, $r$ y $R^2$. |
+| Intervalos de Confianza | `pp. 74–75 (PDF 50–51)` | Caso $\sigma$ conocida ($Z$) vs. $\sigma$ desconocida ($t_{n-1}$). |
+| Tablas Estadísticas | `pp. 76–81 (PDF 52–57)` | Normal (`p. 76`), $t$ (`p. 77`), $F$ (`p. 78`), $\chi^2$ (`p. 79`), Binomial (`pp. 80–81`). |
+| Resumen de Distribuciones (12 familias) | `p. 84 (PDF 60)` | Bin., Hiperg., Poisson, Geom., Bin. Neg., Multin., Unif., Gamma, Exp. ($\beta=1/\lambda$), Weibull, Normal, Triangular. *(Log-Normal y Beta NO están en p. 84).* |
 <!-- keep-end -->
 
 <!-- pagebreak -->
@@ -145,19 +211,29 @@ $$S_{x x} = \sum x_i^2 - \frac{(\sum x_i)^2}{n} \qquad S_{x y} = \sum x_i y_i - 
 Revisa tus respuestas de la Página 1 antes de avanzar a los ejercicios:
 
 1. **Exponencial** con media $\beta = \frac{1}{\lambda} = \frac{1}{6}\text{ hora}$ (`10 min`). En el FE Handbook (`p. 84`): $f(t) = \frac{1}{\beta} e^{-t/\beta}$ y $\mu = \beta$.
-2. **Marginal:** $f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,d y$; **Condicional:** $f_{Y \mid X=x}(y) = \frac{f_{X,Y}(x, y)}{f_X(x)}$ (`p. 65`).
+2. **Marginal:** $f_{X}\,(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,d y$; **Condicional:** $f_{Y \mid X=x}\,(y) = \frac{f_{X,Y}(x, y)}{f_{X}\,(x)}$ (`p. 65`).
 3. Si la desviación estándar poblacional **$\sigma$ es conocida** (usa Normal $Z$) o **desconocida** y solo tienes $s$ muestral (usa $t_{n-1}$, `p. 74`).
 4. $b = \frac{S_{x y}}{S_{x x}}$ tiene el **mismo signo que $S_{x y}$** (porque $S_{x x} > 0$), y la recta siempre pasa por el centroide **$(\bar{x}, \bar{y})$**.
 5. Porque la **baja prevalencia ($4\%$)** hace que el $96\%$ de personas sanas multiplique a los falsos positivos en el denominador de Bayes, superando a los verdaderos positivos.
+6. Distribución **Gamma / Erlang** con forma $10$: en el **FE Handbook (`p. 84`)** usa escala $\beta = \frac{1}{\lambda} = \frac{1}{20} = 0,05\text{ h}$ ($\text{Gamma}(\alpha = 10;\, \beta = 0,05)$, con $\mu = \alpha \beta = 0,5\text{ h}$); en `Libro_Apunte_EYP1113` usa tasa $\nu = 20\text{ autos/h}$ ($\text{Gamma}(k = 10;\, \nu = 20)$, con $\mu = k/\nu = 0,5\text{ h}$).
+7. La **Binomial** fija $n$ y cuenta éxitos; la **Geométrica** espera el **1er** éxito; la **Binomial Negativa** espera el **$r$-ésimo** éxito (cuidar en `p. 84` *Mean* $r/p$ = ensayos totales vs. $r(1-p)/p$ = fracasos previos). En **Log-Normal**, se toma logaritmo natural: $\ln(P) \sim N(\lambda, \zeta^2) \implies Z = \frac{\ln(P) - \lambda}{\zeta}$ en tabla `p. 76`.
 
----
+<!-- pagebreak -->
 
 ## Sección 4 — Tabla de Gatillos (Reconocimiento en 10 segundos)
 
 | Si el enunciado dice... | Modelo / Herramienta | Trampa Frecuente |
 | :--- | :--- | :--- |
 | "proporción de grupos + tasa dentro de cada grupo" | Probabilidad Total / Bayes (`pp. 64–65`) | Sumar porcentajes directos sin ponderar por tamaño de grupo. |
-| "ocurre a razón constante $\lambda$ (Poisson), tiempo hasta próximo..." | Exponencial `p. 84` ($F(t) = 1 - e^{-\lambda t}$) | Mezclar días con minutos u horas; invertir $\lambda$ con $\beta$. |
+| "$n$ ensayos independientes, prob. fija $p$, contar éxitos" | Binomial (`pp. 80–81, 84`) | En cola derecha ($\ge k$), reformular al complemento ($\le n - k$) para leer tabla acumulada. |
+| "muestreo **sin reemplazo** desde lote finito $N$" | Hipergeométrica (`p. 84`) / Bin. si $n/N \le 0,05$ | Usar Binomial cuando $n > 5\%$ de $N$. |
+| "ensayos hasta el **1er éxito**" / "**$r$-ésimo éxito**" | Geométrica / Bin. Negativa (`p. 84`) | Confundir ensayos totales ($E = r/p$) con fracasos previos ($E = r(1-p)/p$) en `p. 84`. |
+| "tasa constante $\lambda$ (Poisson), tiempo hasta **próximo** evento" | Exponencial `p. 84` ($F(t) = 1 - e^{-\lambda t}$) | Mezclar días con minutos u horas; invertir $\lambda$ con $\beta$. |
+| "tasa constante $\lambda$ (Poisson), tiempo hasta el **$k$-ésimo** evento" | Gamma / Erlang (`p. 84`, $\beta = 1/\lambda$) | Usar $\lambda$ en vez de $\beta$; para CDF usar dualidad Poisson con Casio. |
+| "variable positiva con $\ln X$ Normal (**Log-Normal**)" | $Z = \frac{\ln(x) - \lambda}{\zeta}$ (`p. 76`) | Buscarla en `p. 84` (no está) o olvidar tomar $\ln(x)$. |
+| "densidad constante en $[a, b]$" / "triangular por tramos" | Uniforme / Triangular (`p. 84`) | Integrar por tramos cuando $\mu = \frac{a+b+m}{3}$ sale directo. |
+| "densidad desplazada ($x > a$)" | Traslación $X = Y + a$ | Sumar $a$ a la varianza (la traslación **solo** mueve la media). |
+| "tabla de frecuencias observadas $O_i$ vs. esperadas $E_i$" | Bondad de ajuste $\chi^2$ (`p. 79`) | Usar $\nu = k - 1$ olvidando restar $p$ parámetros estimados ($\nu = k - 1 - p$). |
 | "densidad $f(x)$ o $f(x,y)$ en soporte $[a,b]$" | Integral definida de $x\,f(x)$ o $f_{X,Y}/f_X$ (`p. 65`) | Olvidar restringir los límites de integración al soporte real. |
 | "muestra normal, desv. estándar poblacional $\sigma$ conocida" | IC $Z$: $\bar{x} \pm Z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$ (`pp. 74–76`) | Confundir $Z_{\alpha/2}$ (dos colas, ej. $90\% \to 1,645$) con $Z_\alpha$ ($1,282$). |
 | "muestra normal, desv. estándar muestral $s$ ($\sigma$ desconocida)" | IC $t$: $\bar{x} \pm t_{\alpha/2, n-1}\frac{s}{\sqrt{n}}$ (`pp. 74, 77`) | Entrar a tabla $t$ con $n$ en vez de $\nu = n - 1$ grados de libertad. |
@@ -240,4 +316,64 @@ Una falla estructural poco frecuente ocurre en el $4\%$ de las piezas fabricadas
 <!-- keep-start -->
 #### `P6` (Intervalo de Confianza con $\sigma$ Desconocida)
 Se midió la resistencia eléctrica de una muestra aleatoria de $n = 16$ componentes provenientes de una población normal, obteniéndose una media muestral $\bar{x} = 100,40\,\Omega$ y una desviación estándar muestral $s = 2,00\,\Omega$ (se desconoce $\sigma$). Usando la tabla $t$ del FE Handbook (`p. 77`), construya el intervalo de confianza del $95\%$ para la resistencia media poblacional $\mu$.
+<!-- keep-end -->
+
+<!-- keep-start -->
+#### `P7` (`EYP1113-2-6` — Gamma / Erlang en Proceso Poisson)
+En un cajero de estacionamiento se ha instalado un aparato que mide el tiempo $T$ (en horas) transcurrido cada $10$ automóviles que pasan por la caja (es decir, entre la llegada de un automóvil y el décimo después de este). Suponga que el número de automóviles que pasan por caja sigue un proceso de Poisson con tasa $\lambda = 20$ llegadas por hora. Considere las siguientes afirmaciones:
+
+- I. El tiempo transcurrido entre $10$ llegadas distribuye $\text{Gamma}(\alpha = 10;\, \beta = 0,05)$ (notación del FE Handbook `p. 84`: forma y escala).
+- II. El tiempo esperado entre $10$ llegadas es $10$ veces el tiempo esperado entre llegadas consecutivas.
+- III. El tiempo esperado entre llegadas consecutivas es de $0,05$ horas.
+
+¿Cuáles son **CORRECTAS**?
+
+- a) Solo I y II
+- b) Solo I y III
+- c) Solo II y III
+- d) I, II y III
+<!-- keep-end -->
+
+<!-- keep-start -->
+#### `P8` (Binomial Negativa — Ensayos Totales vs. Fracasos Previos)
+En una línea de control de calidad, cada pieza inspeccionada de manera independiente resulta conforme con probabilidad $p = 0,25$. Un técnico inspecciona piezas una por una y se detiene exactamente al encontrar $r = 3$ piezas conformes. Sea $X$ el **número total de piezas inspeccionadas** y sea $Y = X - 3$ el **número de piezas NO conformes** previas a detenerse. ¿Cuál alternativa reporta correctamente $P(X = 5)$, $E[X]$ y $E[Y]$?
+
+- a) `0,0527` · `12` · `9`
+- b) `0,0527` · `9` · `12`
+- c) `0,0879` · `12` · `9`
+- d) `0,0088` · `12` · `9`
+<!-- keep-end -->
+
+<!-- keep-start -->
+#### `P9` (`EYP1113-3-5` — Distribución Log-Normal)
+Durante un día de lluvia en invierno, la cantidad $P$ de lluvia caída (en $\text{mm/m}^2$) sigue una distribución Log-Normal con parámetros $\lambda = 3$ y $\zeta = 0,2$, es decir, $\ln(P) \sim N(3;\, 0,2^2)$. Usando la tabla `Unit Normal Distribution` (`p. 76`), ¿cuál es el valor **MÁS CERCANO** a la probabilidad de que en un día de lluvia caiga **menos de $18\ \text{mm/m}^2$**?
+
+- a) `4,4%`
+- b) `29,1%`
+- c) `70,9%`
+- d) `95,6%`
+<!-- keep-end -->
+
+<!-- keep-start -->
+#### `P10` (`EYP1113-3-1` — Binomial Acumulada con Tabla `p. 81`)
+Valentina atiende pacientes en una clínica. En una jornada tiene agendados $n = 20$ pacientes y recibirá un bono si asisten **$18$ o más** pacientes. Suponga que cada paciente puede faltar de forma independiente con probabilidad del $10\%$. Usando la tabla `Cumulative Binomial Probabilities` del FE Handbook (`p. 81`), ¿cuál es el valor **MÁS CERCANO** a la probabilidad de que Valentina reciba un bono?
+
+- a) `12,2%`
+- b) `49,2%`
+- c) `67,7%`
+- d) `86,3%`
+<!-- keep-end -->
+
+<!-- keep-start -->
+#### `P11` (`EYP1113-2-2` — Exponencial Trasladada)
+La siguiente función representa la densidad de una variable aleatoria $X$ llamada "exponencial trasladada":
+
+$$f(x) = 2 e^{-2(x - 1)}, \quad x > 1$$
+
+(y $f(x) = 0$ en otro caso). ¿Cuál de los siguientes valores equivale a la **varianza** $\text{Var}(X)$?
+
+- a) `1/4`
+- b) `5/4`
+- c) `6/4`
+- d) `9/4`
 <!-- keep-end -->
