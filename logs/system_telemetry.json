@@ -64,6 +64,36 @@
       "adr_created": "ADR-015",
       "orphan_tasks_cleaned": 9,
       "notes": "Estudiante reporto cansancio y poco tiempo con intento parcial de EYP1113 descartado. Se adopta regimen intensivo de verano 27.5 h Core + 4.0 h Buffer sin descansos en Navidad/Ano Nuevo y escalera de Evaluaciones Semanales Progresivas (30->45->60->80->110->110)."
+    },
+    {
+      "week": 2,
+      "date": "2026-12-28",
+      "window": "2026-12-21 a 2026-12-28",
+      "ppc_core_pct": 5.6,
+      "ppc_detail": "1/18 bloques Core equiv. completados (EYP1113 teoria 85%, ejercicios 25%; FIS1514 y EVAL-01 trasladados limpiamente a Semana 3).",
+      "rfv_counts": {
+        "IMPREVISTO_PERSONAL_EXTERNO": 17,
+        "EJERCICIOS_FUERA_DE_CARPETA_ESTUDIO": 1
+      },
+      "calendar_churn_pct": 94.4,
+      "fever_chart": {
+        "FUND-M1": "YELLOW (1.5/4.0 h buffer = 37.5%, EYP1113 teoria 85% / ej 25%)",
+        "FUND-M2": "YELLOW (re-baseline limpio S2->S3, 57.5 h protegidas)",
+        "FUND-M3": "GREEN (0.0/4.0 h buffer = 0%)"
+      },
+      "util_vs_friccion": {
+        "guia_estudio_v2_EYP1113": "1 UTIL / 0 FRICCION (materia faltante ya resuelta en cc0ce45)",
+        "referencias_ejercicios_raw": "0 UTIL / 1 FRICCION (resuelto via ADR-016: 04_Banco_Oficial_<SIGLA>.pdf dentro de estudio/)"
+      },
+      "scan_changes": {
+        "total_scanned": 231,
+        "new": [],
+        "modified": 0,
+        "deleted": 0,
+        "duplicates": 0
+      },
+      "adr_created": "ADR-016",
+      "notes": "Re-baseline limpio hacia Semana 3 desde Mar 29 dic sin pausa en Ano Nuevo. Se preserva 57.5 h en M2 y 2 simulacros de 110 preguntas (30->45->65->110->110). Vacaciones 5-22 feb con 0 h escritorio + 10 min/dia Anki movil y reactivacion 23-24 feb. Todos los ejercicios de Semana 3 autocontenidos en estudio/."
     }
   ],
   "artifact_utility_summary": {

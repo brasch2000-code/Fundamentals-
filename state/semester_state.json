@@ -171,14 +171,16 @@
         "start": "2026-12-17",
         "end": "2027-02-24",
         "intensive_end": "2027-02-04",
-        "light_review_day": "2027-02-24"
+        "light_review_day": "2027-02-24",
+        "light_review_days": ["2027-02-23", "2027-02-24"]
       },
       "blackout_windows": [
         {
           "start": "2027-02-05",
-          "end": "2027-02-23",
+          "end": "2027-02-22",
           "study_hours": 0,
-          "reason": "Vacaciones bloqueadas",
+          "anki_mobile_daily_min": 10,
+          "reason": "Vacaciones bloqueadas (0 h escritorio; permitido micro-sprint Anki FSRS-6 10 min/dia en celular; reactivacion 23-24 feb)",
           "google_event_id": "f35cdru8gnagn8f73hpoi3raoc"
         }
       ],
@@ -188,44 +190,44 @@
           "dates": "2026-12-21 a 2026-12-27",
           "core_hours": 27.5,
           "buffer_hours": 4.0,
-          "main_study": "EYP1113 desde 0 (8.5 h) + FIS1514 Dinamica (16.0 h)",
-          "progressive_eval": "Eval. 1 — 30 preg. (3.0 h, Vie 25): EYP/FIS1514 + sonda MAT1203/MAT1640/ETI188",
-          "status": "ACTIVE"
+          "main_study": "EYP1113 parcial (teoria 85%, ejercicios 25%) + FIS1514 pendiente por imprevisto externo",
+          "progressive_eval": "EVAL-01 trasladada limpiamente a Semana 3 (Vie 1 ene 2027)",
+          "status": "REBASELINED_TO_W3"
         },
         {
           "week": 3,
-          "dates": "2026-12-28 a 2027-01-03",
-          "core_hours": 27.5,
+          "dates": "2026-12-29 a 2027-01-03",
+          "core_hours": 22.0,
           "buffer_hours": 4.0,
-          "main_study": "QIM100E Quimica (16.0 h) + ICS1513 Economia P1 (7.0 h)",
-          "progressive_eval": "Eval. 2 — 45 preg. (4.5 h, 2 sesiones 25+20): retencion Sem 2 + QIM100E + sonda MAT1620/MAT1630/IIC1103",
-          "status": "PLANNED"
+          "main_study": "EYP1113 cierre practico (3.0 h: P4-P11 + B1-B6) + FIS1514 completo (15.0 h: P1-P6 + B1-B20) + Set Intercalado #1 (1.0 h)",
+          "progressive_eval": "Eval. 1 — 30 preg. (3.0 h, Vie 1 ene): EYP1113 + FIS1514 + sonda MAT1203/MAT1640/ETI188",
+          "status": "ACTIVE"
         },
         {
           "week": 4,
           "dates": "2027-01-04 a 2027-01-10",
           "core_hours": 27.5,
           "buffer_hours": 4.0,
-          "main_study": "ICS1513 Economia P2 (6.0 h) + FIS1533 Electro (15.5 h)",
-          "progressive_eval": "Eval. 3 — 60 preg. (6.0 h, 2 sesiones M1/M3 + M2): medio ECF real; recalibra mapa de calor de los 13 ramos",
+          "main_study": "QIM100E Quimica (14.5 h) + ICS1513 Economia Pt. 1 (8.5 h)",
+          "progressive_eval": "Eval. 2 — 45 preg. (4.5 h, Vie 8 ene): retencion Sem 3 + QIM100E + ICS1513 + sonda MAT1620/MAT1630/IIC1103",
           "status": "PLANNED"
         },
         {
           "week": 5,
           "dates": "2027-01-11 a 2027-01-17",
-          "core_hours": 27.5,
+          "core_hours": 26.0,
           "buffer_hours": 4.0,
-          "main_study": "FIS1523 Termodinamica (15.0 h, cierra 100% M2) + IIC1103 Prog. P1 (5.0 h)",
-          "progressive_eval": "Eval. 4 — 80 preg. (7.5 h, 2 sesiones estilo oficial): resistencia real con 100% M2 cubierto",
+          "main_study": "ICS1513 cierre (2.0 h, total 10.5 h) + FIS1533 Electro (14.5 h) + FIS1523 Termo Pt. 1 (4.0 h). Mar 12 libre 09:00-10:30 (Psiquiatra)",
+          "progressive_eval": "Eval. 3 — 65 preg. (5.5 h, Vie 15 ene): medio ECF ampliado (M1/M3 + M2); recalibra los 13 ramos",
           "status": "PLANNED"
         },
         {
           "week": 6,
           "dates": "2027-01-18 a 2027-01-24",
           "core_hours": 27.5,
-          "buffer_hours": 4.0,
-          "main_study": "IIC1103 Prog./Excel P2 (8.0 h) + ETI188 Etica (8.5 h, cierra 100% M3 y 100% P0)",
-          "progressive_eval": "Simulacro Completo #1 — 110 preg. (11.0 h, 2 dias reales: Dia 1 M1 30 + M3 32; Dia 2 M2 48 + autopsia)",
+          "buffer_hours": 5.5,
+          "main_study": "FIS1523 Termo Pt. 2 (9.5 h, total 13.5 h, cierra 100% M2) + IIC1103 Prog./Excel (9.5 h) + ETI188 Etica (4.0 h, cierra 100% M3 y 100% P0)",
+          "progressive_eval": "Simulacro Completo #1 — 110 preg. (10.0 h, 2 dias): Vie 22 M1 30 + M3 32 (4.5 h); Sab 23 M2 48 + autopsia (5.5 h)",
           "status": "PLANNED"
         },
         {
@@ -233,8 +235,8 @@
           "dates": "2027-01-25 a 2027-01-31",
           "core_hours": 27.5,
           "buffer_hours": 4.0,
-          "main_study": "Bloque Matematicas P1/P2 calibrado por Sim. #1: MAT1620 (6.5 h), MAT1630 (6.5 h), MAT1640 (5.0 h), MAT1203 (5.0 h), MAT1610 (2.0 h) + brechas Sim. #1 (2.5 h)",
-          "progressive_eval": "Sin evaluacion intermedia: cierre 100% del temario antes del Simulacro #2",
+          "main_study": "Bloque Matematicas P1/P2 calibrado por Sim. #1 (23.0 h): MAT1620 (6.0 h), MAT1630 (6.0 h), MAT1640 (4.5 h), MAT1203 (4.5 h), MAT1610 (2.0 h) + brechas Sim. #1 (4.5 h)",
+          "progressive_eval": "Sin evaluacion intermedia: cierre 100% de los 13 ramos antes del Simulacro #2",
           "status": "PLANNED"
         },
         {
@@ -242,16 +244,16 @@
           "dates": "2027-02-01 a 2027-02-04",
           "core_hours": 22.0,
           "buffer_hours": 0.0,
-          "main_study": "Mie 3 - Jue 4 feb: Cirugia fina fallos Sim. #2 + Guia 80/20 + repaso Handbook (11.0 h)",
-          "progressive_eval": "Lun 1 - Mar 2 feb: Simulacro Completo #2 — 110 preg. (11.0 h, 2 dias reales con 100% de los 13 ramos)",
+          "main_study": "Mie 3 - Jue 4 feb (11.0 h): Cirugia fallos Sim. #2 + Guia 80/20 PDF + cierre mazo Anki vacaciones",
+          "progressive_eval": "Lun 1 - Mar 2 feb (11.0 h): Simulacro Completo #2 — 110 preg. (2 dias reales con 100% de los 13 ramos)",
           "status": "PLANNED"
         }
       ],
       "progressive_evaluations": [
         {
           "id": "EVAL-01",
-          "week": 2,
-          "date": "2026-12-25",
+          "week": 3,
+          "date": "2027-01-01",
           "questions": 30,
           "duration_min": 120,
           "review_min": 60,
@@ -261,34 +263,23 @@
         },
         {
           "id": "EVAL-02",
-          "week": 3,
-          "date": "2027-01-01",
+          "week": 4,
+          "date": "2027-01-08",
           "questions": 45,
           "duration_min": 180,
           "review_min": 90,
-          "composition_note": "2 sesiones (25+20): retencion Sem 2 + QIM100E + sonda MAT1620/MAT1630/IIC1103",
+          "composition_note": "Retencion Sem 3 + QIM100E + ICS1513 + sonda MAT1620/MAT1630/IIC1103",
           "status": "PLANNED",
           "score_pct": null
         },
         {
           "id": "EVAL-03",
-          "week": 4,
-          "date": "2027-01-08",
-          "questions": 60,
-          "duration_min": 240,
-          "review_min": 120,
-          "composition_note": "2 sesiones (M1/M3 + M2): medio ECF real, recalibra los 13 ramos",
-          "status": "PLANNED",
-          "score_pct": null
-        },
-        {
-          "id": "EVAL-04",
           "week": 5,
           "date": "2027-01-15",
-          "questions": 80,
-          "duration_min": 315,
-          "review_min": 135,
-          "composition_note": "2 sesiones estilo oficial: resistencia real con 100% M2 cubierto",
+          "questions": 65,
+          "duration_min": 240,
+          "review_min": 90,
+          "composition_note": "Medio ECF ampliado (M1/M3 + M2); recalibra mapa de calor de los 13 ramos",
           "status": "PLANNED",
           "score_pct": null
         },
@@ -298,8 +289,8 @@
           "date": "2027-01-22",
           "questions": 110,
           "duration_min": 475,
-          "review_min": 185,
-          "composition_note": "2 dias reales: Dia 1 M1 (30) + M3 (32); Dia 2 M2 (48) + autopsia",
+          "review_min": 125,
+          "composition_note": "2 dias reales: Vie 22 M1 (30) + M3 (32); Sab 23 M2 (48) + autopsia",
           "status": "PLANNED",
           "score_pct": null
         },
@@ -358,10 +349,10 @@
         "M1": {
           "name": "Matematicas y Probabilidades",
           "questions": 30,
-          "teoria_pct": 0,
-          "ejercicios_pct": 0,
+          "teoria_pct": 34,
+          "ejercicios_pct": 10,
           "subjects": [
-            {"code": "EYP1113", "name": "Probabilidades y Estadistica", "questions": 12, "teoria_pct": 0, "ejercicios_pct": 0},
+            {"code": "EYP1113", "name": "Probabilidades y Estadistica", "questions": 12, "teoria_pct": 85, "ejercicios_pct": 25},
             {"code": "MAT1620", "name": "Calculo II", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
             {"code": "MAT1630", "name": "Calculo III", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
             {"code": "MAT1640", "name": "Ecuaciones Diferenciales", "questions": 4, "teoria_pct": 0, "ejercicios_pct": 0},
