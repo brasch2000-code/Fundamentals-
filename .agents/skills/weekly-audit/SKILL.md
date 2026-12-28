@@ -13,6 +13,7 @@ description: Executes the Sunday 18:00 weekly audit with a 14-day lookahead and 
 5. **Planning Mode + Request Review:** Presentar el plan semanal completo en un **Artifact** y esperar aprobación explícita del usuario antes de aplicar cambios en Google Calendar o Google Tasks.
 6. **ADRs selectivos:** Proponer ADRs en `docs/wiki/01_registro_decisiones_adr.md` **únicamente** para fricciones recurrentes o cambios de política aprobados.
 7. **PowerShell + `python`:** Todos los comandos locales en Windows PowerShell 5.1 usan `python` exclusivamente (no usar otros alias de intérprete, schedulers Unix ni comandos POSIX).
+8. **Autocontención por carpeta (`ADR-016`):** Todo contenido, guía o ejercicio citado en `00_Plan_Maestro_<SIGLA>.pdf` o `Plan_Semana_<NN>.pdf` debe existir compilado en PDF dentro de su carpeta respectiva en `courses/<SIGLA>/estudio/<tramo>/` (incluyendo `04_Banco_Oficial_<SIGLA>.pdf` + `Soluciones/04_Pauta_Banco_Oficial_<SIGLA>.pdf` para ejercicios adicionales). Prohibido referenciar rutas de `raw/` para el estudio del usuario.
 
 ---
 

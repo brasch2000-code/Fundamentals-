@@ -39,13 +39,15 @@ courses\<SIGLA>\
 ├── workspace\              # Fuentes editables (fuentes\*.md, 04_error_log.md, 06_anki_staging.tsv)
 └── estudio\                # ÚNICA carpeta de estudio (100% PDF, organizada por tramo)
     ├── 00_General\         # Plan Maestro, Plan_Semanal\, Perfil, Diagnóstico, Handbook, Soluciones\
-    ├── 01_<tramo>\         # Guía 5 bloques PDF, Hints PDF y Soluciones\*.pdf
+    ├── 01_<tramo>\         # Guía 5 bloques PDF, Hints PDF, 04_Banco_Oficial PDF y Soluciones\*.pdf
     └── 99_Integracion_y_Simulacros\
 
 vault_solutions\<SIGLA>\    # Pautas y solucionarios originales pesados del corpus (excluidos de Git)
 ```
 
 **Regla de Fuente de Verdad del Curso:** `raw\actual\` dicta notación, convenciones de signo, alcance temático y formato de rúbrica. `raw\otros_semestres\` jamás sobrescribe las convenciones del profesor vigente.
+
+**Regla de Autocontención por Carpeta (`ADR-016`):** Todo contenido, guía, banco de ejercicios o set mencionado en el Plan Maestro o en cualquier Plan Semanal debe vivir compilado en PDF dentro de su respectiva carpeta en `courses\<SIGLA>\estudio\` (ej. `01_Guia_Estudio_<SIGLA>.pdf`, `02_Hints_Graduados_<SIGLA>.pdf`, `04_Banco_Oficial_<SIGLA>.pdf` y pautas en `Soluciones\`, o sets mixtos en `99_Integracion_y_Simulacros\`). Queda prohibido mandar al estudiante a buscar archivos fuera de la carpeta del tramo (como `raw\` o `vault_solutions\`).
 
 ---
 

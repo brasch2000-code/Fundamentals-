@@ -239,11 +239,11 @@
           "end": "10:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "bk6ahem0ko7k974jbm37ksjj8g",
           "dod": "01_Guia_Estudio_EYP1113.pdf P4-P8 hechos + 02_Hints (corte 15m) + 03_Pauta + Error Log"
         },
         {
@@ -254,11 +254,11 @@
           "end": "12:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "hfv24vab2e72dakip29mtnf064",
           "dod": "P9-P11 + 04_Banco_Oficial_EYP1113.pdf B1-B6 + Soluciones/04_Pauta (cierra EYP1113 100%)"
         },
         {
@@ -269,11 +269,11 @@
           "end": "18:45",
           "duration_min": 45,
           "mode": "SHALLOW_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "5jbgml95fig6rouh77lddff0hk",
           "dod": "scan_changes.py + PPC/Eval.1 + PDFs autocontenidos Semana 4 + git push"
         }
       ]
@@ -514,11 +514,11 @@
           "end": "16:00",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "pjsv28snqd5060n9vg352n466o",
           "dod": "01_Guia_Estudio_FIS1514.pdf Secc.1 + 2.1-2.3 + P1 (sale 16:00 por Psicologa 17:00)"
         },
         {
@@ -529,11 +529,11 @@
           "end": "10:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "mre1qgr8gleqaakkoglstqmup8",
           "dod": "01_Guia_Estudio_FIS1514.pdf Secc.2.4 (Handbook pp.107-119) + P2"
         },
         {
@@ -544,11 +544,11 @@
           "end": "12:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "st3uol93gnj3q3ectb210j15l4",
           "dod": "01_Guia_Estudio_FIS1514.pdf Secc.2.5 (pp.119-123) + micro-ejemplos"
         },
         {
@@ -559,11 +559,11 @@
           "end": "16:00",
           "duration_min": 90,
           "mode": "DEEP_WORK_OR_INSIGHT",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "1jdrmt5v6b0q0g788leiqcfbes",
           "dod": "01_Guia_Estudio_FIS1514.pdf Secc.2.6-2.7 + Secc.3 Clave + Secc.4 Gatillos"
         },
         {
@@ -574,11 +574,11 @@
           "end": "18:00",
           "duration_min": 90,
           "mode": "DEEP_WORK_OR_INSIGHT",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "92nbgh272lkch58nnrtli7qq18",
           "dod": "P3 + 04_Banco_Oficial_FIS1514.pdf B1-B4 + Soluciones/04_Pauta"
         },
         {
@@ -589,11 +589,11 @@
           "end": "10:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "vs1dh4hg4r2eiqsos5ntbt50bg",
           "dod": "01_Guia_Estudio_FIS1514.pdf P4-P6 + 02_Hints + 03_Pauta + Error Log"
         },
         {
@@ -604,11 +604,11 @@
           "end": "12:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "com3bl9c3khaq7q3b8fmkr4tus",
           "dod": "04_Banco_Oficial_FIS1514.pdf B5-B9 solo con Handbook + 04_Pauta"
         },
         {
@@ -619,11 +619,11 @@
           "end": "16:00",
           "duration_min": 90,
           "mode": "DEEP_WORK_OR_INSIGHT",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "h1qvsnq3o6k85af7jhh9c2mkbg",
           "dod": "04_Banco_Oficial_FIS1514.pdf B10-B14 + 04_Pauta + Error Log"
         },
         {
@@ -634,11 +634,11 @@
           "end": "18:00",
           "duration_min": 90,
           "mode": "DEEP_WORK_OR_INSIGHT",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "677tvmpm7k1cru587gdpimob54",
           "dod": "04_Banco_Oficial_FIS1514.pdf B15-B17 + 04_Pauta"
         },
         {
@@ -649,11 +649,11 @@
           "end": "10:30",
           "duration_min": 90,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "ck5iveec6qomq8ra947r967ni0",
           "dod": "04_Banco_Oficial_FIS1514.pdf B18-B20 + repaso Error Log (cierra FIS1514 100%)"
         },
         {
@@ -664,11 +664,11 @@
           "end": "12:00",
           "duration_min": 60,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "t8vg3i49di8svbqithgucv163g",
           "dod": "05_Set_Intercalado_01_EYP_FIS1514.pdf M1-M6 + Soluciones/05_Pauta"
         },
         {
@@ -679,11 +679,11 @@
           "end": "16:30",
           "duration_min": 120,
           "mode": "DEEP_WORK",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "7moae7er6d8fqmb2hqlfd4kuss",
           "dod": "01_Evaluacion_Progresiva_01_30preg.pdf 30/30 respondidas (marcar S/H/*)"
         },
         {
@@ -694,11 +694,11 @@
           "end": "18:00",
           "duration_min": 60,
           "mode": "DEEP_WORK_OR_INSIGHT",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "kehobdo3f85dc756qs12pqm6r4",
           "dod": "Soluciones/01_Pauta_Evaluacion_Progresiva_01.pdf + puntaje + Error Log"
         },
         {
@@ -709,11 +709,11 @@
           "end": "11:30",
           "duration_min": 120,
           "mode": "BUFFER",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "9atj54ldeae7bog4dag2dmaol0",
           "dod": "Absorber parciales Mar-Vie o reforzar fallos criticos de EVAL-01"
         },
         {
@@ -724,11 +724,11 @@
           "end": "17:00",
           "duration_min": 120,
           "mode": "BUFFER",
-          "status": "PENDING_CALENDAR_SYNC",
+          "status": "SCHEDULED",
           "task_list": "Mis_tareas",
           "google_task_id": null,
           "calendar": "Horario",
-          "google_event_id": null,
+          "google_event_id": "c8f77rdpehr9rb63rfnpe3qogs",
           "dod": "Mazo Anki iniciado (10-20 notas) o recuperacion si PPC=100%"
         }
       ]

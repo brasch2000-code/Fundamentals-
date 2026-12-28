@@ -11,7 +11,7 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 ## 2. Frontera Humano-Agente y Salida
 - **Carga germana:** Sin prosa narrativa extensa. El estudiante deriva, resuelve y falla en papel.
 - **Error Log:** `04_error_log.md` es **solo lectura** para el agente.
-- **Salida única PDF:** Todo material de estudio se compila vía Typst (`python scripts\compile_pdf.py`) con **0 errores matemáticos**.
+- **Salida PDF autocontenida:** Todo contenido/ejercicio citado en planes se compila a PDF (`compile_pdf.py`, **0 errores**) dentro de su carpeta `estudio\<tramo>\` (jamás remitir a `raw\`).
 
 ## 3. Multi-Calendario, Doble Evento, Tasks y YAML
 - **Permisos:** Respetar `read_only` (incl. `Planning, Efficiency`) vs `read_write` (`FUNDAMENTALS`, `Horario`, `Ayudantias`) en `semester_state.json`.
@@ -33,7 +33,7 @@ Solo invariantes duros e índice a `docs/wiki/`. Ante cualquier conflicto operat
 ## 6. Higiene, Gobernanza y Sync Multi-PC
 - **Higiene y Telemetría:** `python scripts\scan_changes.py`; Telemetría integrada **solo** en `/daily-replan` (sin diarios paralelos).
 - **Config Freeze:** `false` en verano/construcción; con `true` (semestre regular), bloquea editar gobernanza/skills/hooks/MCP Lun 00:00–Dom 17:59 (`America/Santiago`).
-- **GitHub Multi-PC (`https://github.com/brasch2000-code/Fundamentals-.git`):** `git pull --rebase` al iniciar; tras crear/editar archivos versionados y al cerrar `/daily-replan` o `/weekly-audit`, `git commit` + `git push`. Excluir `raw/`, `Respaldo/`, `vault_solutions/`, `mcp_config.json`.
+- **GitHub Multi-PC (`https://github.com/brasch2000-code/Fundamentals-.git`):** `git pull --rebase` al iniciar; `git commit` + `git push` tras editar versionados o cerrar `/daily-replan` o `/weekly-audit`. Excluir `raw/`, `Respaldo/`, `vault_solutions/`, `mcp_config.json`.
 
 ## 7. Índice Wiki (`docs/wiki/`)
 - [00 Arquitectura y Frontera](docs/wiki/00_arquitectura_y_frontera.md)
