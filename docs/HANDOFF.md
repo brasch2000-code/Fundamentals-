@@ -13,7 +13,7 @@
   - Re-baseline limpio de Semana 2 → Semana 3 (inicio **Mar 29 dic `09:00`**) capitalizando avance real de `EYP1113` (`teoria_pct: 85`, `ejercicios_pct: 25`), preservando **`57,5 h` en `M2`** y **2 Simulacros de `110` preg.** (`30 → 45 → 65 → 110 → 110`), respetando `Psicóloga` (Mar `17:00`) y `Psiquiatra` (Mar 12 ene `09:00–10:25`), sin pausa en Año Nuevo (`31 dic – 1 ene`), vacaciones `5–22 feb` (`0 h` escritorio + `10 min/día` Anki móvil) y reactivación `23–24 feb` (`3 h` c/u).
   - **Cero referencias a `raw\` en planes:** `8` PDFs verificados compilados en `courses\FUNDAMENTALS\estudio\` (`00_Plan_Maestro`, `Plan_Semana_03`, `04_Banco_Oficial_EYP1113` + `Soluciones\`, `04_Banco_Oficial_FIS1514` + `Soluciones\`, `05_Set_Intercalado_01_EYP_FIS1514` + `Soluciones\`).
   - **Google Calendar `Horario` sincronizado (`18/18` eventos `SCHEDULED`):** `FUND-S3.1`..`S3.15` (`colorId: "11"`), `FUND-BUF-W3A/B` (`colorId: "10"`), `FUND-AUDIT-W3` (`colorId: "7"`), todos con `google_event_id` persistidos en `state\wbs_backlog.json` y metadatos `wbs_id:` en `description`. Evento `[BLACKOUT] Vacaciones FUNDAMENTALS` (`f35cdru8gnagn8f73hpoi3raoc`) actualizado en título/descripción manteniendo `allDay` (`2027-02-05` a `2027-02-23` exclusivo — ajustar fecha final visualmente a `2027-02-22` si se desea acortar el bloque gris en Calendar, ya que `gcalendar mutate update` no acepta `--all-day`).
-  - **Google Tasks pendiente de reconexión:** el conector MCP `google-tasks` devolvió `Unauthorized: rejected by transport`; `google_task_id` permanece `null` en `state\wbs_backlog.json` hasta reconectar el servidor MCP.
+  - **Google Tasks (`Mis tareas`, `~default`) sincronizado (`18/18`):** las `18` tareas activas de Semana 3 (`FUND-S3.1`..`S3.15`, `FUND-BUF-W3A/B`, `FUND-AUDIT-W3`) quedaron creadas con `scheduledDate`/`scheduledTime` (`America/Santiago`), sus `google_task_id` persistidos en `state\wbs_backlog.json` y enlazadas 1:1 en el campo `task_id:` de los `18` eventos correspondientes en Google Calendar `Horario`. Lista `FUNDAMENTALS` conserva únicamente los 3 hitos oficiales (`FUND-M1`, `FUND-M2`, `FUND-M3`).
   - **Nota:** `courses\FUNDAMENTALS\workspace\04_error_log.md` no se tocó (solo lectura para el agente).
 
 ## 2. Comandos Exactos de Validación y Compilación (PowerShell 5.1)
@@ -49,10 +49,9 @@
 - **Decimales con coma dentro de `\frac`/`\sqrt`/paréntesis:** envolver con `\text{0,25}`.
 - **Comandos no soportados:** `\begin{cases}`, `\begin{aligned}`, `\boxed`, `\xrightarrow`, `\langle`/`\rangle`.
 - **PowerShell 5.1:** usar `;` y chequear `$LASTEXITCODE`; usar `python` (no `python3`).
-- **`gcalendar` CLI en PowerShell 5.1:** usar `--cal <ID>` (no `--calendar`); los argumentos `--description` con saltos de línea o que empiezan una línea con `---` se truncan silenciosamente en `gcalendar` en Windows — usar formato de **una sola línea** con separadores ` | --- | wbs_id: ...`. MCP `google-tasks` requiere reconexión si sigue devolviendo `Unauthorized`.
+- **`gcalendar` CLI en PowerShell 5.1:** usar `--cal <ID>` (no `--calendar`); los argumentos `--description` con saltos de línea o que empiezan una línea con `---` se truncan silenciosamente en `gcalendar` en Windows — usar formato de **una sola línea** con separadores ` | --- | wbs_id: ...`. En `google-tasks` MCP, usar siempre `taskListId: "~default"` o el ID explícito en `filter` (omitirlo puede devolver `Unauthorized`).
 
 ## 5. Próximos Pasos Priorizados
 1. **Arranque mañana Mar 29 dic · `09:00–10:30` (`FUND-S3.1`):** `01_Guia_Estudio_EYP1113.pdf` → **`P4–P8`** con `FE_Handbook_10-1_Version_ECF.pdf` (`pp. 63–84`).
 2. **Bloque `FUND-S3.2` (`11:00–12:30`):** `P9–P11` + nuevo `04_Banco_Oficial_EYP1113.pdf` (**`B1–B6`**) → cierra `EYP1113` 100%.
-3. **Reconectar MCP `google-tasks`** cuando sea cómodo para sincronizar las `18` tareas activas de Semana 3 en `Mis tareas` (`~default`).
-4. **Dom 3 ene `18:00` (`/weekly-audit`):** generar PDFs autocontenidos de Semana 4 (`QIM100E` + `ICS1513` + `EVAL-02 45p`).
+3. **Dom 3 ene `18:00` (`/weekly-audit`):** generar PDFs autocontenidos de Semana 4 (`QIM100E` + `ICS1513` + `EVAL-02 45p`).
